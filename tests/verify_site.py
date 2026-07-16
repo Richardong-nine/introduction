@@ -63,7 +63,7 @@ class PortfolioParser(HTMLParser):
         if data.get("data-action") == "toggle-fullscreen":
             self.has_fullscreen_control = bool(data.get("aria-label") or data.get("title"))
 
-        if tag in {"a", "button"} and data.get("data-target"):
+        if tag in {"a", "button"} and "chapter-link" in classes and data.get("data-target"):
             self.chapter_targets.append(data["data-target"])
 
         if tag == "canvas" and data.get("id") == "quantum-canvas":

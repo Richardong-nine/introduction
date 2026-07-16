@@ -1,427 +1,439 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="corporate-clean">
+<html lang="zh-CN" class="no-js">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>董剑铭（初九）· 个人介绍</title>
-<link rel="stylesheet" href="html-ppt/assets/fonts.css">
-<link rel="stylesheet" href="html-ppt/assets/base.css">
-<link rel="stylesheet" id="theme-link" href="html-ppt/assets/themes/corporate-clean.css">
-<link rel="stylesheet" href="html-ppt/assets/animations/animations.css">
-<style>
-.tl{position:relative;margin-top:40px}
-.tl::before{content:"";position:absolute;left:0;right:0;top:48px;height:2px;background:var(--border)}
-.tl .row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start}
-.tl .item{position:relative;padding-top:80px;text-align:center}
-.tl .dot{position:absolute;top:36px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:var(--accent);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
-.tl .year{font-size:14px;color:var(--text-3);letter-spacing:.12em;text-transform:uppercase;position:absolute;top:0;left:0;right:0;font-weight:600}
-.tl h4{font-size:18px}
-.tl p{font-size:13px;color:var(--text-2)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}
-.step{position:relative;padding:24px 26px 20px 66px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
-.step .num{position:absolute;top:50%;left:16px;transform:translateY(-50%);width:38px;height:38px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;box-shadow:var(--shadow)}
-.step .step-text{flex:1}
-.step h4{margin:0 0 6px;font-size:18px}
-.step p{margin:0;font-size:14px;color:var(--text-2);line-height:1.6}
-.step-center .step{display:flex!important;align-items:center!important;gap:10px;padding:16px 14px 56px}
-.step-center .step .num{width:32px;height:32px;font-size:14px;border-radius:8px;flex-shrink:0;margin:0}
-.step-center .step .step-text{flex:1;text-align:left}
-.step-center .step h4{margin:0 0 3px;font-size:13px;font-weight:700;color:var(--text-1)}
-.step-center .step p{margin:0;font-size:10px;line-height:1.4;color:var(--text-2)}
-.nav-toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:10000;padding:10px 28px;border-radius:var(--radius,8px);background:var(--surface,#fff);color:var(--text-2,#666);font-size:14px;box-shadow:var(--shadow,0 4px 24px rgba(0,0,0,.12));border:1px solid var(--border,#e0e0e0);opacity:0;transition:opacity .4s ease;pointer-events:none;white-space:nowrap;overflow:hidden}
-.nav-toast.show{opacity:1}
-.nav-toast .fill{position:absolute;top:0;left:0;bottom:0;background:var(--accent);opacity:.12;transition:width .35s ease;border-radius:var(--radius,8px) 0 0 var(--radius,8px)}
-.nav-toast .txt{position:relative;z-index:1;font-weight:700}
-.progress-bar{display:none!important}
-
-/* ===== MOBILE ===== */
-@media(max-width:768px){
-  .slide{padding:36px 24px!important}
-  .h1{font-size:36px!important}
-  .h2{font-size:28px!important}
-  h3,.h3{font-size:22px!important}
-  h4,.h4{font-size:17px!important}
-  .lede{font-size:15px!important}
-  .kicker{font-size:12px!important}
-  .eyebrow{font-size:11px!important}
-  .g2,.g3,.g4{grid-template-columns:1fr!important}
-  .pill{font-size:11px;padding:3px 10px}
-  .card{padding:18px 16px!important}
-  .deck-header{top:16px;left:16px;right:16px;font-size:10px!important}
-  .deck-footer{bottom:16px;left:16px;right:16px;font-size:10px!important}
-  /* Timeline → vertical */
-  .tl{margin-top:20px!important}
-  .tl::before{display:none!important}
-  .tl .row{grid-template-columns:1fr!important;gap:0!important}
-  .tl .item{padding-top:0!important;padding-left:40px!important;text-align:left!important;border-left:2px solid var(--accent);padding-bottom:20px}
-  .tl .dot{top:0!important;left:-9px!important;transform:none!important;width:16px!important;height:16px!important;border-width:3px!important}
-  .tl .year{position:relative!important;top:auto!important;left:auto!important;right:auto!important;font-size:12px!important;margin-bottom:4px}
-  .tl h4{font-size:15px!important;margin:0 0 4px}
-  .tl p{font-size:12px!important}
-  /* Steps → single column, flex layout */
-  .steps{grid-template-columns:1fr!important;gap:14px!important}
-  .step{display:flex!important;align-items:center!important;gap:12px!important;padding:14px 16px!important}
-  .step .num{position:relative!important;top:auto!important;left:auto!important;transform:none!important;width:32px!important;height:32px!important;font-size:14px!important;border-radius:6px!important;flex-shrink:0!important;margin:0!important}
-  .step h4{font-size:14px!important;margin:0 0 4px!important}
-  .step p{font-size:12px!important;margin:0!important}
-  .step-center .step{padding:14px 16px!important}
-  .step-center .step .num{position:relative!important;top:auto!important;left:auto!important;transform:none!important}
-  /* Toast */
-  .nav-toast{bottom:24px!important;padding:8px 18px!important;font-size:12px!important}
-}
-
-/* ===== TABLET ===== */
-@media(min-width:769px) and (max-width:1024px){
-  .slide{padding:48px 48px!important}
-  .h1{font-size:52px!important}
-  .h2{font-size:38px!important}
-  .g3,.g4{grid-template-columns:repeat(2,1fr)!important}
-  .tl .row{grid-template-columns:repeat(2,1fr)!important;gap:16px!important}
-  .steps{grid-template-columns:repeat(2,1fr)!important}
-  .step .num{width:36px!important;height:36px!important;font-size:16px!important;top:12px!important;left:12px!important;border-radius:7px!important}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="董剑铭（初九）的个人介绍：8 年产品经验，专注跨境电商、WMS、SCM、海外仓 SaaS 与 AI 产品交付。">
+  <meta name="theme-color" content="#050810">
+  <title>董剑铭（初九）· 产品经理</title>
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="html-ppt/assets/fonts.css">
+  <link rel="stylesheet" href="assets/quantum.css">
 </head>
-<body data-themes="corporate-clean,aurora,tokyo-night,catppuccin-mocha,swiss-grid" data-theme-base="html-ppt/assets/themes/">
-<div class="deck">
+<body data-motion="full">
+  <a class="skip-link" href="#scene-01">跳到主要内容</a>
 
-  <!-- 1. Cover -->
-  <section class="slide" data-title="封面">
-    <div class="deck-header"><span class="eyebrow">Team Introduction · 2026</span><span class="eyebrow">杭州</span></div>
-    <div class="anim-stagger-list">
-      <p class="kicker">Hello · 大家好</p>
-      <h1 class="h1 anim-fade-up" data-anim="fade-up">
-        我是<span class="gradient-text">初九</span><br><span style="font-size:0.55em;color:var(--text-2)">董剑铭 · 产品经理 · INTJ</span>
-      </h1>
-      <p class="lede">8 年产品经验 · 专注跨境电商全链路</p>
-      <div class="row wrap mt-l">
-        <span class="pill pill-accent">WMS 仓储系统</span>
-        <span class="pill">SCM 供应链</span>
-        <span class="pill">跨境电商 SaaS</span>
-        <span class="pill">0→1 产品搭建</span>
-      </div>
+  <canvas id="quantum-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <header class="command-bar" aria-label="全局控制">
+    <a class="identity-mark" href="#scene-01" data-target="scene-01" aria-label="返回首页">
+      <span class="identity-mark__signal" aria-hidden="true"></span>
+      <span>DJM / 2026</span>
+    </a>
+    <div class="command-bar__status" aria-live="polite">
+      <span id="chapter-index">01</span>
+      <span class="command-bar__divider" aria-hidden="true"></span>
+      <span id="chapter-title">启动界面</span>
     </div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="1" data-total="11"></span></div>
-  </section>
+    <div class="command-bar__actions">
+      <button class="text-control" type="button" data-action="toggle-motion" aria-label="切换动效强度" aria-pressed="false">
+        <span class="text-control__label">MOTION</span>
+        <span class="text-control__value" data-motion-value>FULL</span>
+      </button>
+      <button class="text-control" type="button" data-action="toggle-fullscreen" aria-label="切换全屏模式" aria-pressed="false">
+        <span class="text-control__label">VIEW</span>
+        <span class="text-control__value" data-fullscreen-value>FULLSCREEN</span>
+      </button>
+    </div>
+  </header>
 
-  <!-- 2. About Me -->
-  <section class="slide" data-title="关于我">
-    <p class="kicker">About · 关于我</p>
-    <h2 class="h2">逻辑驱动，数据说话</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
-      <div class="card anim-fade-left" data-anim="fade-left">
-        <h3>基本信息</h3>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2.2;color:var(--text-2)">
-          <li>— <b style="color:var(--text-1)">姓名</b>：董剑铭（初九）</li>
-          <li>— <b style="color:var(--text-1)">坐标</b>：杭州</li>
-          <li>— <b style="color:var(--text-1)">学历</b>：浙江工业大学 · 数字媒体技术</li>
-          <li>— <b style="color:var(--text-1)">经验</b>：8 年产品经理（2017 至今）</li>
-          <li>— <b style="color:var(--text-1)">MBTI</b>：INTJ（建筑师型）</li>
+  <main id="main-content" class="experience">
+    <section class="scene scene--hero is-active" id="scene-01" data-index="01" data-title="启动界面" aria-labelledby="scene-01-title">
+      <div class="scene__content hero-layout">
+        <div class="hero-copy" data-reveal-group>
+          <p class="eyebrow"><span>HELLO</span><span>PRODUCT SYSTEM ARCHITECT</span></p>
+          <h1 class="hero-title" id="scene-01-title">
+            <span class="hero-title__surname">董剑铭</span>
+            <span class="hero-title__alias">初九</span>
+          </h1>
+          <p class="hero-role">产品经理 <span aria-hidden="true">/</span> PRODUCT MANAGER <span class="live-dot" aria-hidden="true"></span></p>
+          <p class="hero-thesis">逻辑驱动 · 数据支撑 · 结果导向</p>
+          <div class="signal-strip" aria-label="核心能力">
+            <span>WMS 仓储系统</span>
+            <span>SCM 供应链</span>
+            <span>跨境电商 SaaS</span>
+            <span>0→1 产品搭建</span>
+          </div>
+        </div>
+
+        <div class="hero-orbit" aria-label="个人核心数据">
+          <div class="orbit-core">
+            <span class="orbit-core__ring" aria-hidden="true"></span>
+            <span class="orbit-core__label">SYSTEM<br>ONLINE</span>
+          </div>
+          <dl class="hero-signals">
+            <div class="hero-signal hero-signal--one">
+              <dt>PRODUCT EXPERIENCE</dt>
+              <dd><strong>8</strong><span>年产品经验</span></dd>
+            </div>
+            <div class="hero-signal hero-signal--two">
+              <dt>EFFICIENCY PEAK</dt>
+              <dd><strong>400%</strong><span>出库效能提升</span></dd>
+            </div>
+            <div class="hero-signal hero-signal--three">
+              <dt>ON-TIME RATE</dt>
+              <dd><strong>99%+</strong><span>24 小时出库达标率</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="scene__footer">
+        <span>杭州 · INTJ · 2017—NOW</span>
+        <span>滚轮 / 方向键探索</span>
+      </div>
+    </section>
+
+    <section class="scene scene--profile" id="scene-02" data-index="02" data-title="个人能力" aria-labelledby="scene-02-title">
+      <div class="scene__content profile-layout">
+        <header class="scene-heading">
+          <p class="eyebrow">ABOUT / 个人能力雷达</p>
+          <h2 id="scene-02-title">逻辑驱动，<span class="accent-text">数据说话</span></h2>
+          <p>从产品规划到业务落地，把复杂问题转化为可执行、可验证的系统。</p>
+        </header>
+
+        <div class="capability-field" aria-label="四项核心能力">
+          <div class="capability-core">
+            <span>董剑铭</span>
+            <strong>PRODUCT<br>MANAGER</strong>
+          </div>
+          <article class="capability-node capability-node--plan">
+            <span class="node-index">01</span>
+            <h3>产品规划</h3>
+            <p>从战略目标拆解全链路产品体系</p>
+          </article>
+          <article class="capability-node capability-node--system">
+            <span class="node-index">02</span>
+            <h3>系统架构</h3>
+            <p>复杂业务建模、模块拆解与规则化</p>
+          </article>
+          <article class="capability-node capability-node--delivery">
+            <span class="node-index">03</span>
+            <h3>业务落地</h3>
+            <p>深入一线，让方案经得起真实流程验证</p>
+          </article>
+          <article class="capability-node capability-node--team">
+            <span class="node-index">04</span>
+            <h3>协同交付</h3>
+            <p>结构化沟通，推动多团队形成结果</p>
+          </article>
+        </div>
+
+        <dl class="profile-ledger">
+          <div><dt>姓名</dt><dd>董剑铭（初九）</dd></div>
+          <div><dt>坐标</dt><dd>杭州</dd></div>
+          <div><dt>学历</dt><dd>浙江工业大学 · 数字媒体技术</dd></div>
+          <div><dt>经验</dt><dd>8 年产品经理（2017 至今）</dd></div>
+          <div><dt>MBTI</dt><dd>INTJ（建筑师型）</dd></div>
+          <div><dt>决策</dt><dd>RICE 模型 · 业务价值导向</dd></div>
+        </dl>
+      </div>
+      <div class="scene__footer"><span>理性客观 · 直接高效 · 提前规划</span><span>02 / 11</span></div>
+    </section>
+
+    <section class="scene scene--journey" id="scene-03" data-index="03" data-title="职业轨迹" aria-labelledby="scene-03-title">
+      <div class="scene__content">
+        <header class="scene-heading scene-heading--wide">
+          <p class="eyebrow">JOURNEY / CAREER DATA ROUTE</p>
+          <h2 id="scene-03-title">从 C 端增长，<br>到 B 端<span class="accent-text">深耕</span></h2>
+        </header>
+
+        <ol class="career-route">
+          <li class="career-stop">
+            <span class="career-stop__year">2017—2020</span>
+            <span class="career-stop__signal" aria-hidden="true"></span>
+            <div><strong>早稻科技</strong><p>支付宝小程序核心负责人</p><small>信用租赁 · 用户增长 · 数据驱动</small></div>
+          </li>
+          <li class="career-stop">
+            <span class="career-stop__year">2021—2022</span>
+            <span class="career-stop__signal" aria-hidden="true"></span>
+            <div><strong>促聚科技</strong><p>WMS / SCM 产品负责人</p><small>CJdropshipping · 美国市场</small></div>
+          </li>
+          <li class="career-stop">
+            <span class="career-stop__year">2022—2024</span>
+            <span class="career-stop__signal" aria-hidden="true"></span>
+            <div><strong>直行便</strong><p>WMS & TMS 产品经理</p><small>日本市场 · 仓储效能提升</small></div>
+          </li>
+          <li class="career-stop career-stop--current">
+            <span class="career-stop__year">2024—至今</span>
+            <span class="career-stop__signal" aria-hidden="true"></span>
+            <div><strong>端点科技</strong><p>ShipperGrid 产品线</p><small>海外仓 SaaS · 战略转型</small></div>
+          </li>
+        </ol>
+
+        <p class="journey-summary">四段经历，一条清晰路径：增长系统 → 供应链系统 → 仓储履约 → SaaS 与 AI。</p>
+      </div>
+      <div class="scene__footer"><span>2017—2026 / CONTINUOUS EVOLUTION</span><span>03 / 11</span></div>
+    </section>
+
+    <section class="scene scene--methods" id="scene-04" data-index="04" data-title="产品方法论" aria-labelledby="scene-04-title">
+      <div class="scene__content method-layout">
+        <header class="scene-heading">
+          <p class="eyebrow">METHODOLOGY / DECISION ENGINES</p>
+          <h2 id="scene-04-title">四套方法论，<br>解决四类问题</h2>
+          <p>不是理论陈列，而是多年 WMS / SCM 实战中反复验证的工作引擎。</p>
+        </header>
+
+        <div class="method-console">
+          <div class="method-tabs" role="tablist" aria-label="产品方法论">
+            <button type="button" role="tab" id="method-tab-01" aria-controls="method-panel-01" aria-selected="true" tabindex="0" data-method="0"><span>01</span>水位-流速</button>
+            <button type="button" role="tab" id="method-tab-02" aria-controls="method-panel-02" aria-selected="false" tabindex="-1" data-method="1"><span>02</span>乐高积木</button>
+            <button type="button" role="tab" id="method-tab-03" aria-controls="method-panel-03" aria-selected="false" tabindex="-1" data-method="2"><span>03</span>帕累托路径</button>
+            <button type="button" role="tab" id="method-tab-04" aria-controls="method-panel-04" aria-selected="false" tabindex="-1" data-method="3"><span>04</span>平行账本</button>
+          </div>
+
+          <div class="method-panels">
+            <article class="method-panel is-current" role="tabpanel" id="method-panel-01" aria-labelledby="method-tab-01" data-method-panel="0">
+              <p class="method-panel__type">FLOW MODEL</p><h3>「水位-流速」建模法</h3>
+              <p>将仓库定位为供应链缓冲池，通过入库波动、库存深度与出库波动理解整体效率。</p>
+              <code>WMS 效率 = f（入库波动性，库存深度，出库波动性）</code>
+            </article>
+            <article class="method-panel" role="tabpanel" id="method-panel-02" aria-labelledby="method-tab-02" data-method-panel="1" hidden>
+              <p class="method-panel__type">MODULAR SYSTEM</p><h3>「乐高积木」架构</h3>
+              <p>将物理动作数据化、决策逻辑规则化，使用 If-Then 策略引擎实现可组合、可插拔设计。</p>
+              <code>动作数据化 → 规则引擎 → 插拔式能力</code>
+            </article>
+            <article class="method-panel" role="tabpanel" id="method-panel-03" aria-labelledby="method-tab-03" data-method-panel="2" hidden>
+              <p class="method-panel__type">EXCEPTION FIRST</p><h3>「帕累托路径」设计</h3>
+              <p>把 80% 的精力投入 20% 的关键异常流程，让系统真正经得住业务边界。</p>
+              <code>关键异常优先于理想主流程</code>
+            </article>
+            <article class="method-panel" role="tabpanel" id="method-panel-04" aria-labelledby="method-tab-04" data-method-panel="3" hidden>
+              <p class="method-panel__type">DUAL TIMELINE</p><h3>「平行账本」设计</h3>
+              <p>用物理时间与单据完成时间双时序记录库存变更，解决差异归因并支撑精准财务对账。</p>
+              <code>物理时间 + 单据完成时间 = 可解释库存</code>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="scene__footer"><span>INPUT → MODEL → DECISION → RESULT</span><span>04 / 11</span></div>
+    </section>
+
+    <section class="scene scene--architecture" id="scene-05" data-index="05" data-title="ShipperGrid" aria-labelledby="scene-05-title">
+      <div class="scene__content architecture-layout">
+        <header class="scene-heading scene-heading--project">
+          <p class="eyebrow">PROJECT 01 / 端点科技 / 2024.10—2026.04</p>
+          <h2 id="scene-05-title">ShipperGrid<br><span class="accent-text">海外仓履约 SaaS</span></h2>
+          <p>从内部服务支撑走向外部商业化，完成产品化、平台化转型。</p>
+        </header>
+
+        <div class="architecture-map" aria-label="ERP 拆分为 OMS、OMP 和 WMS">
+          <div class="architecture-origin">
+            <span>BEFORE</span><strong>ERP</strong><small>内部支撑 · 高耦合</small>
+          </div>
+          <div class="architecture-flow" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="architecture-systems">
+            <button class="system-module" type="button" data-detail="oms">
+              <span>01 / CUSTOMER</span><strong>OMS</strong><small>客户与平台订单入口</small>
+            </button>
+            <button class="system-module system-module--primary" type="button" data-detail="omp">
+              <span>02 / OPERATION</span><strong>OMP</strong><small>运营、定价与履约监控</small>
+            </button>
+            <button class="system-module" type="button" data-detail="wms">
+              <span>03 / WAREHOUSE</span><strong>WMS</strong><small>仓内作业与库存管理</small>
+            </button>
+          </div>
+          <div class="architecture-output">
+            <span>AFTER</span><strong>STANDARD SaaS</strong><small>代理仓模式 · 标准化输出</small>
+          </div>
+        </div>
+
+        <ul class="project-proof project-proof--inline">
+          <li>主导业务线外部商业化</li>
+          <li>0→1 规划全链路产品体系</li>
+          <li>三套系统产品化、平台化</li>
+          <li>0→1 搭建 AI 辅助 PRD 流程</li>
         </ul>
       </div>
-      <div class="card anim-fade-right" data-anim="fade-right">
-        <h3>性格与风格</h3>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2.2;color:var(--text-2)">
-          <li>— <b style="color:var(--text-1)">决策风格</b>：逻辑驱动、数据支撑、理性客观</li>
-          <li>— <b style="color:var(--text-1)">沟通方式</b>：直接高效、注重结果、避免情绪化</li>
-          <li>— <b style="color:var(--text-1)">工作习惯</b>：提前规划、注重细节、追求完美</li>
-          <li>— <b style="color:var(--text-1)">优先级判断</b>：RICE 模型评估，业务价值导向</li>
-          <li>— <b style="color:var(--text-1)">职业价值观</b>：客户导向、技术驱动、持续学习</li>
-        </ul>
-      </div>
-    </div>
-    <div class="notes">让团队快速了解我是谁。INTJ 型人格意味着我重视逻辑和效率，喜欢用数据说话。</div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="2" data-total="11"></span></div>
-  </section>
+      <div class="scene__footer"><span>ERP DECOUPLING / OMS · OMP · WMS</span><span>05 / 11</span></div>
+    </section>
 
-  <!-- 3. Career Timeline -->
-  <section class="slide" data-title="职业历程">
-    <p class="kicker">Journey · 职业历程</p>
-    <h2 class="h2">从 C 端增长到 B 端深耕</h2>
-    <div class="tl">
-      <div class="row anim-stagger-list" data-anim-target>
-        <div class="item"><div class="year">2017 – 2020</div><div class="dot"></div><h4>早稻科技</h4><p>支付宝小程序核心负责人<br>信用租赁 · 用户增长 · 数据驱动</p></div>
-        <div class="item"><div class="year">2021 – 2022</div><div class="dot"></div><h4>促聚科技</h4><p>WMS / SCM 产品负责人<br>CJdropshipping · 美国市场</p></div>
-        <div class="item"><div class="year">2022 – 2024</div><div class="dot"></div><h4>直行便</h4><p>WMS & TMS 产品经理<br>日本市场 · 仓储效能提升</p></div>
-        <div class="item"><div class="year">2024 – 至今</div><div class="dot"></div><h4>端点科技</h4><p>ShipperGrid 产品线<br>海外仓 SaaS · 战略转型</p></div>
-      </div>
-    </div>
-    <div class="notes">四段经历，从 C 端小程序增长运营，逐步转向 B 端 WMS/SCM 深耕，最终聚焦跨境电商 SaaS。</div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="3" data-total="11"></span></div>
-  </section>
+    <section class="scene scene--impact" id="scene-06" data-index="06" data-title="直行便 WMS" aria-labelledby="scene-06-title">
+      <div class="scene__content impact-layout">
+        <header class="impact-heading">
+          <p class="eyebrow">PROJECT 02 / 直行便供应链 / 2022.06—2024.09</p>
+          <h2 id="scene-06-title">仓储全链路<br>效能提升</h2>
+          <p>WMS & TMS 产品经理 · 日本市场跨境电商</p>
+        </header>
 
-  <!-- 4. Core Methodology -->
-  <section class="slide" data-title="产品方法论">
-    <p class="kicker">Methodology · 我的产品方法论</p>
-    <h2 class="h2">四套方法论，解决四类问题</h2>
-    <div class="grid g2 mt-l" style="align-items:start">
-      <div class="card anim-fade-left" data-anim="fade-left">
-        <h4>「水位-流速」建模法</h4>
-        <p class="dim mt-s">仓库定位为供应链缓冲池。核心公式：WMS 效率 = f(入库波动性, 库存深度, 出库波动性)。</p>
-      </div>
-      <div class="card anim-fade-right" data-anim="fade-right">
-        <h4>「乐高积木」架构</h4>
-        <p class="dim mt-s">物理动作数据化，决策逻辑规则化（If-Then 策略引擎），实现插拔式设计。</p>
-      </div>
-      <div class="card anim-fade-left" data-anim="fade-left">
-        <h4>「帕累托路径」设计</h4>
-        <p class="dim mt-s">80% 精力投入 20% 关键异常流程。</p>
-      </div>
-      <div class="card anim-fade-right" data-anim="fade-right">
-        <h4>「平行账本」设计</h4>
-        <p class="dim mt-s">库存变更双时序记录机制（物理时间 + 单据完成时间），解决结差异归因，支撑精准财务对账。</p>
-      </div>
-    </div>
-    <div class="notes">四套方法论是多年 WMS/SCM 实战中沉淀出来的。不是理论，是反复验证过的实践。</div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="4" data-total="11"></span></div>
-  </section>
+        <div class="impact-number" aria-label="出库效能提升百分之四百">
+          <span>EFFICIENCY</span>
+          <strong>400%</strong>
+          <small>出库效能提升</small>
+        </div>
 
-  <!-- 5. Project: ShipperGrid -->
-  <section class="slide" data-title="ShipperGrid">
-    <p class="kicker">Project 01 · 端点科技</p>
-    <h2 class="h2">ShipperGrid · 海外仓履约 SaaS</h2>
-    <p class="lede mb-l">2024.10 – 2026.4 · 产品经理 · 从内部支撑到外部商业化</p>
-    <div class="grid g2" style="align-items:start">
-      <div class="card anim-fade-left" data-anim="fade-left">
-        <h4>战略转型</h4>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2;color:var(--text-2)">
-          <li>— 主导业务线从内部服务支撑走向<b style="color:var(--accent)">外部商业化</b></li>
-          <li>— 从 0 到 1 规划覆盖用户、运营、仓储的<b style="color:var(--accent)">全链路产品体系</b></li>
-          <li>— 将三套系统打包为标准 SaaS，实现<b style="color:var(--accent)">产品化、平台化</b>转型</li>
-          <li>— 从 0 到 1 搭建<b style="color:var(--accent)">AI 辅助 PRD</b> 交付流程</li>
-        </ul>
-      </div>
-      <div class="card anim-fade-right" data-anim="fade-right">
-        <h4>系统架构：ERP → 三大独立子系统</h4>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2;color:var(--text-2)">
-          <li>— <b style="color:var(--text-1)">OMS</b>：面向客户，对接 Temu、Shein、妙手、马帮</li>
-          <li>— <b style="color:var(--text-1)">OMP</b>：面向运营，客户/仓库入驻、物流商对接、定价、履约监控</li>
-          <li>— <b style="color:var(--text-1)">WMS</b>：面向仓库，入库、出库、库存管理等库内作业</li>
-          <li>— 通过<b style="color:var(--text-1)">代理仓模式</b>承接内部业务，标准化输出</li>
-        </ul>
-      </div>
-    </div>
-    <div class="notes">这是最近也是最重要的项目。核心亮点：战略转型 + 系统拆分 + SaaS 化 + AI 赋能。</div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="5" data-total="11"></span></div>
-  </section>
+        <dl class="impact-evidence">
+          <div><dt>INBOUND LEAD TIME</dt><dd><strong>−50%</strong><span>入库时效缩短</span></dd></div>
+          <div><dt>DAILY PEAK</dt><dd><strong>400 → 2000</strong><span>单日峰值订单</span></dd></div>
+          <div><dt>TRACEABILITY</dt><dd><strong>END-TO-END</strong><span>全链路追溯机制</span></dd></div>
+        </dl>
 
-  <!-- 6. Project: 直行便 WMS -->
-  <section class="slide" data-title="直行便 WMS">
-    <p class="kicker">Project 02 · 直行便供应链</p>
-    <h2 class="h2">仓储全链路效能提升</h2>
-    <p class="lede mb-l">2022.06 – 2024.09 · WMS & TMS 产品经理 · 日本市场跨境电商</p>
-    <div class="grid g2" style="align-items:start">
-      <div class="card anim-fade-left" data-anim="fade-left">
-        <h4>方法：三管齐下</h4>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2;color:var(--text-2)">
-          <li>— 深入仓库<b style="color:var(--accent)">一线实操全流程</b>，定位断点和痛点</li>
-          <li>— <b style="color:var(--accent)">系统改造</b>：波次管理、库龄、拣货路径优化、越库、盘点</li>
-          <li>— <b style="color:var(--accent)">SOP 重构</b>：标准化作业流程</li>
-          <li>— <b style="color:var(--accent)">跨部门协同</b>：建立主动响应现场问题机制</li>
-        </ul>
+        <ol class="impact-methods">
+          <li><span>01</span><div><strong>一线实操</strong><p>深入仓库全流程，定位断点和真实痛点</p></div></li>
+          <li><span>02</span><div><strong>系统改造</strong><p>波次、库龄、拣货路径、越库与盘点</p></div></li>
+          <li><span>03</span><div><strong>SOP 与协同</strong><p>重构标准作业并建立主动响应机制</p></div></li>
+        </ol>
       </div>
-      <div class="card anim-fade-right" data-anim="fade-right">
-        <h4>成果：数据说话</h4>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2;color:var(--text-2)">
-          <li>— 入库时效 <b style="color:var(--good)">缩短 50%</b></li>
-          <li>— 出库效能 <b style="color:var(--good)">提升 400%</b></li>
-          <li>— 单日峰值 <b style="color:var(--good)">400 单 → 2000 单</b></li>
-          <li>— 建立全链路溯源机制，全程可追溯</li>
-        </ul>
+      <div class="scene__footer"><span>FIELDWORK × SYSTEM × SOP</span><span>06 / 11</span></div>
+    </section>
+
+    <section class="scene scene--network" id="scene-07" data-index="07" data-title="CJdropshipping" aria-labelledby="scene-07-title">
+      <div class="scene__content network-layout">
+        <header class="scene-heading scene-heading--project">
+          <p class="eyebrow">PROJECT 03 / 促聚科技 / 2021.04—2022.06</p>
+          <h2 id="scene-07-title">CJdropshipping<br><span class="accent-text">WMS + SCM</span></h2>
+          <p>美国市场 · 仓储体系、供应链系统与团队协同。</p>
+        </header>
+
+        <div class="fulfillment-network" aria-label="仓储与供应链业务网络">
+          <div class="network-node network-node--hub"><span>CONTROL</span><strong>WMS + SCM</strong></div>
+          <div class="network-node network-node--warehouse"><span>NODE 01</span><strong>仓储作业</strong><small>SOP · 多仓监控</small></div>
+          <div class="network-node network-node--purchase"><span>NODE 02</span><strong>采购决策</strong><small>成本 · 周转</small></div>
+          <div class="network-node network-node--trace"><span>NODE 03</span><strong>全链路追溯</strong><small>风险 · 纠纷</small></div>
+          <div class="network-node network-node--team"><span>NODE 04</span><strong>团队管理</strong><small>仓库业务组后端</small></div>
+        </div>
+
+        <dl class="network-results">
+          <div><dt>DAILY ORDERS</dt><dd>2W+</dd></div>
+          <div><dt>24H OUTBOUND</dt><dd>85% → <em>99%+</em></dd></div>
+          <div><dt>PROCUREMENT</dt><dd>成本降低</dd></div>
+          <div><dt>INVENTORY</dt><dd>周转提升</dd></div>
+        </dl>
       </div>
-    </div>
-    <div class="notes">这个项目展示了深入一线、系统性解决问题的能力。不是单一软件优化，而是系统+SOP+协同三管齐下。</div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="6" data-total="11"></span></div>
-  </section>
+      <div class="scene__footer"><span>WAREHOUSE · PROCUREMENT · INVENTORY · FULFILLMENT</span><span>07 / 11</span></div>
+    </section>
 
-  <!-- 7. Project: 促聚科技 SCM -->
-  <section class="slide" data-title="促聚科技">
-    <p class="kicker">Project 03 · 促聚科技</p>
-    <h2 class="h2">CJdropshipping · WMS + SCM 体系搭建</h2>
-    <p class="lede mb-l">2021.04 – 2022.06 · WMS / SCM 产品负责人 · 美国市场</p>
-    <div class="grid g2" style="align-items:start">
-      <div class="card anim-fade-left" data-anim="fade-left">
-        <h4>核心工作</h4>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2;color:var(--text-2)">
-          <li>— 完善 WMS 功能，推动仓内运作达到 <b style="color:var(--accent)">SOP 标准</b></li>
-          <li>— 建立<b style="color:var(--accent)">单仓及多仓数据监控</b>机制</li>
-          <li>— 完善全链路溯源机制，全程可追溯</li>
-          <li>— 从 0 到 1 搭建 <b style="color:var(--accent)">SCM 系统</b>，数据驱动采购决策</li>
-          <li>— 负责仓库业务组后端团队管理</li>
-        </ul>
+    <section class="scene scene--growth" id="scene-08" data-index="08" data-title="机蜜增长体系" aria-labelledby="scene-08-title">
+      <div class="scene__content growth-layout">
+        <header class="scene-heading scene-heading--project">
+          <p class="eyebrow">PROJECT 04 / 早稻科技 / 2017.04—2020.02</p>
+          <h2 id="scene-08-title">机蜜<br><span class="warm-text">增长体系</span></h2>
+          <p>支付宝小程序事业部产品核心负责人，从 0 到 1 搭建小程序及创新业务。</p>
+        </header>
+
+        <ol class="growth-flow" aria-label="用户增长路径">
+          <li><span>01</span><strong>触达</strong><small>收藏有礼 · 用户标签</small></li>
+          <li><span>02</span><strong>转化</strong><small>商品系统 · ABtest</small></li>
+          <li><span>03</span><strong>履约</strong><small>订单 · 仓储 · 物流</small></li>
+          <li><span>04</span><strong>留存</strong><small>会员体系 · 个性化推荐</small></li>
+        </ol>
+
+        <dl class="growth-results">
+          <div><dt>商品系统维护成本</dt><dd>−70%+</dd></div>
+          <div><dt>详情页到下单转化率</dt><dd>+6%</dd></div>
+          <div><dt>用户活跃度</dt><dd>+20%</dd></div>
+          <div><dt>复购率</dt><dd>+8%</dd></div>
+          <div class="growth-results__hero"><dt>累计收藏人数</dt><dd>184 万</dd><small>28 次进入支付宝小程序收藏榜前 10</small></div>
+          <div><dt>优惠券核销率</dt><dd>+3%</dd></div>
+        </dl>
       </div>
-      <div class="card anim-fade-right" data-anim="fade-right">
-        <h4>成果</h4>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2;color:var(--text-2)">
-          <li>— 仓内作业<b style="color:var(--good)">人效提升</b>，单均人工成本下降</li>
-          <li>— 日均 <b style="color:var(--good)">2W+</b>，24 小时出库达标率 <b style="color:var(--good)">85% → 99%+</b></li>
-          <li>— 风险发生率与商品纠纷率<b style="color:var(--good)">显著降低</b></li>
-          <li>— SCM 驱动采购成本<b style="color:var(--good)">降低</b>，库存周转率<b style="color:var(--good)">提升</b></li>
-          <li>— 线上问题处理时效<b style="color:var(--good)">显著提升</b></li>
-        </ul>
+      <div class="scene__footer"><span>ACQUISITION → CONVERSION → DELIVERY → RETENTION</span><span>08 / 11</span></div>
+    </section>
+
+    <section class="scene scene--value" id="scene-09" data-index="09" data-title="合作价值" aria-labelledby="scene-09-title">
+      <div class="scene__content value-layout">
+        <div class="value-statement">
+          <p class="eyebrow">VALUE / 和我合作</p>
+          <h2 id="scene-09-title">复杂的问题，<br>我负责把它变成<br><span class="accent-text">可落地的系统。</span></h2>
+        </div>
+
+        <ol class="value-proofs">
+          <li>
+            <span>01 / STRUCTURE</span>
+            <h3>结构化的需求文档</h3>
+            <p>标准化 14 章 PRD，覆盖 ER 建模、流程图、状态机、边界条件和异常流程，减少来回确认。</p>
+          </li>
+          <li>
+            <span>02 / FIELDWORK</span>
+            <h3>一线实操的方案</h3>
+            <p>深入仓库现场理解真实问题，让每个方案经过一线流程验证，而不是坐在办公室拍脑袋。</p>
+          </li>
+          <li>
+            <span>03 / EVIDENCE</span>
+            <h3>数据驱动的决策</h3>
+            <p>回答“为什么做”和“做了之后怎样”，通过埋点与 ABtest 验证假设、指导迭代。</p>
+          </li>
+        </ol>
       </div>
-    </div>
-    <div class="notes">这段经历展示了 SCM 从 0 到 1 搭建能力和团队管理能力。CJdropshipping 是跨境一件代发头部平台。</div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="7" data-total="11"></span></div>
-  </section>
+      <div class="scene__footer"><span>UNDERSTAND → ABSTRACT → VERIFY → DELIVER</span><span>09 / 11</span></div>
+    </section>
 
-  <!-- 8. Project: 早稻科技 -->
-  <section class="slide" data-title="早稻科技">
-    <p class="kicker">Project 04 · 早稻科技</p>
-    <h2 class="h2">机蜜 · 支付宝小程序增长体系</h2>
-    <p class="lede mb-l">2017.04 – 2020.02 · 支付宝小程序事业部产品核心负责人</p>
-    <div class="grid g2" style="align-items:start">
-      <div class="card anim-fade-left" data-anim="fade-left">
-        <h4>核心工作</h4>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2;color:var(--text-2)">
-          <li>— 从 0 到 1 搭建支付宝小程序及多项创新业务</li>
-          <li>— 主动推动<b style="color:var(--accent)">商品系统重构</b>，维护成本<b style="color:var(--good)">下降 70%+</b></li>
-          <li>— 搭建<b style="color:var(--accent)">数据埋点体系 + ABtest</b> 机制</li>
-          <li>— 搭建<b style="color:var(--accent)">用户标签 + 会员体系 + 个性化推荐</b></li>
-          <li>— 主导订单、商品、采购、仓储、物流、财务等全链路模块</li>
-        </ul>
+    <section class="scene scene--ai" id="scene-10" data-index="10" data-title="AI 产品实践" aria-labelledby="scene-10-title">
+      <div class="scene__content ai-layout">
+        <header class="scene-heading scene-heading--wide">
+          <p class="eyebrow">LEARNING / AI DELIVERY SYSTEM</p>
+          <h2 id="scene-10-title">用 AI 重构<br><span class="accent-text">产品交付流程</span></h2>
+          <p>搭建 6 个 Skills，让产品交付物从单点工具走向完整闭环。</p>
+        </header>
+
+        <ol class="ai-pipeline">
+          <li><span>01</span><strong>头脑风暴 Skill</strong><small>根据点拓展成面，提供更丰富的方案</small></li>
+          <li><span>02</span><strong>产品 PRD Skill</strong><small>以自身文档和方法论蒸馏，输出 PRD</small></li>
+          <li><span>03</span><strong>需求评审 Skill</strong><small>模拟研发、测试和业务角色评审</small></li>
+          <li><span>04</span><strong>UI 设计 Skill</strong><small>根据设计规范生成设计文件</small></li>
+          <li><span>05</span><strong>原型生成 Skill</strong><small>根据 PRD 和设计文件生成原型</small></li>
+          <li><span>06</span><strong>自动标注 Skill</strong><small>根据 PRD 和原型完成需求标注</small></li>
+        </ol>
+
+        <p class="ai-manifesto">产品经理不是被 AI 替代，<strong>而是借助 AI 扩大交付能力。</strong></p>
       </div>
-      <div class="card anim-fade-right" data-anim="fade-right">
-        <h4>成果</h4>
-        <ul class="mt-m" style="list-style:none;padding:0;line-height:2;color:var(--text-2)">
-          <li>— 详情页到下单转化率 <b style="color:var(--good)">↑ 6%</b></li>
-          <li>— 用户活跃度 <b style="color:var(--good)">↑ 20%</b>，复购率 <b style="color:var(--good)">↑ 8%</b></li>
-          <li>— 收藏有礼：累计 <b style="color:var(--good)">28 次</b>支付宝小程序收藏榜<b style="color:var(--good)">前 10</b></li>
-          <li>— 累计收藏人数 <b style="color:var(--good)">184 万</b></li>
-          <li>— 优惠券核销率 <b style="color:var(--good)">↑ 3%</b></li>
-        </ul>
+      <div class="scene__footer"><span>IDEA → PRD → REVIEW → UI → PROTOTYPE → ANNOTATION</span><span>10 / 11</span></div>
+    </section>
+
+    <section class="scene scene--final" id="scene-11" data-index="11" data-title="持续进化" aria-labelledby="scene-11-title">
+      <div class="scene__content final-layout">
+        <div class="final-network" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="eyebrow">SYSTEM COMPLETE / READY FOR THE NEXT PROBLEM</p>
+        <h2 id="scene-11-title">董剑铭<span>初九</span></h2>
+        <p class="final-role">PRODUCT MANAGER</p>
+        <p class="final-thesis">逻辑驱动 · 数据支撑 · 结果导向 · 持续学习</p>
+        <div class="final-meta"><span>杭州</span><span>8 年产品经验</span><span>INTJ</span></div>
+        <button class="primary-action" type="button" data-target="scene-01">重新启动</button>
       </div>
-    </div>
-    <div class="notes">早稻科技的经历展示了 C 端增长运营能力。184 万收藏量是非常亮眼的数据。</div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="8" data-total="11"></span></div>
-  </section>
+      <div class="scene__footer"><span>THE SYSTEM KEEPS EVOLVING</span><span>11 / 11</span></div>
+    </section>
+  </main>
 
-  <!-- 9. What I Bring -->
-  <section class="slide" data-title="和我合作">
-    <p class="kicker">Value · 和我合作</p>
-    <h2 class="h2">你会得到什么</h2>
-    <div class="steps anim-stagger-list" data-anim-target>
-      <div class="step"><div class="num">1</div><div class="step-text"><h4>结构化的需求文档</h4><p>标准化 14 章 PRD 结构，ER 建模、流程图、状态机一应俱全。边界条件、异常流程都写清楚，减少来回确认。</p></div></div>
-      <div class="step"><div class="num">2</div><div class="step-text"><h4>一线实操的方案</h4><p>每个方案都经过仓库一线验证。不是坐在办公室拍脑袋，而是深入现场找到真正的问题再给方案。</p></div></div>
-      <div class="step"><div class="num">3</div><div class="step-text"><h4>数据驱动的决策</h4><p>每个功能都回答「为什么做」和「做了之后怎样」。搭建埋点体系、ABtest 机制，用数据验证假设、指导迭代。</p></div></div>
-    </div>
-    <div class="notes">三个核心价值点：文档质量、一线经验、数据驱动。这是和我合作最直接的感受。</div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="9" data-total="11"></span></div>
-  </section>
+  <nav class="chapter-rail" aria-label="章节导航">
+    <button type="button" class="chapter-link is-current" data-target="scene-01" aria-label="第 1 章：启动界面" aria-current="page"><span>01</span><small>启动</small></button>
+    <button type="button" class="chapter-link" data-target="scene-02" aria-label="第 2 章：个人能力"><span>02</span><small>能力</small></button>
+    <button type="button" class="chapter-link" data-target="scene-03" aria-label="第 3 章：职业轨迹"><span>03</span><small>轨迹</small></button>
+    <button type="button" class="chapter-link" data-target="scene-04" aria-label="第 4 章：产品方法论"><span>04</span><small>方法</small></button>
+    <button type="button" class="chapter-link" data-target="scene-05" aria-label="第 5 章：ShipperGrid"><span>05</span><small>SaaS</small></button>
+    <button type="button" class="chapter-link" data-target="scene-06" aria-label="第 6 章：直行便 WMS"><span>06</span><small>400%</small></button>
+    <button type="button" class="chapter-link" data-target="scene-07" aria-label="第 7 章：CJdropshipping"><span>07</span><small>SCM</small></button>
+    <button type="button" class="chapter-link" data-target="scene-08" aria-label="第 8 章：机蜜增长体系"><span>08</span><small>增长</small></button>
+    <button type="button" class="chapter-link" data-target="scene-09" aria-label="第 9 章：合作价值"><span>09</span><small>价值</small></button>
+    <button type="button" class="chapter-link" data-target="scene-10" aria-label="第 10 章：AI 产品实践"><span>10</span><small>AI</small></button>
+    <button type="button" class="chapter-link" data-target="scene-11" aria-label="第 11 章：持续进化"><span>11</span><small>终场</small></button>
+    <span class="chapter-rail__progress" aria-hidden="true"><span data-progress-fill></span></span>
+  </nav>
 
-  <!-- 11. AI Skills -->
-  <section class="slide" data-title="AI 实践">
-    <p class="kicker">Learning · 最近在做的事</p>
-    <h2 class="h2">用 AI 重构产品交付流程</h2>
-    <p class="lede mb-l">深入学习 AI 辅助 PRD 快速交付，搭建 6 个 Skills 完成产品交付物闭环</p>
-    <div class="steps anim-stagger-list" style="grid-template-columns:repeat(6,1fr)" data-anim-target>
-      <div class="step"><div class="num">1</div><div class="step-text"><h4>头脑风暴 Skill</h4><p>根据点拓展成面，提供更加丰富的方案</p></div></div>
-      <div class="step"><div class="num">2</div><div class="step-text"><h4>产品 PRD Skill</h4><p>以自身文档和方法论蒸馏，输出 PRD</p></div></div>
-      <div class="step"><div class="num">3</div><div class="step-text"><h4>需求评审 Skill</h4><p>以研发、测试、业务角色模拟评审</p></div></div>
-      <div class="step"><div class="num">4</div><div class="step-text"><h4>UI 设计 Skill</h4><p>根据设计规范生成设计文件</p></div></div>
-      <div class="step"><div class="num">5</div><div class="step-text"><h4>原型生成 Skill</h4><p>根据 PRD 和设计文件生成原型</p></div></div>
-      <div class="step"><div class="num">6</div><div class="step-text"><h4>自动标注 Skill</h4><p>根据 PRD 和原型完成需求标注</p></div></div>
-    </div>
-    <div class="notes">展示最近在 AI 赋能产品工作上的探索。6 个 Skills 形成从头脑风暴到标注的完整交付链路。</div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="10" data-total="11"></span></div>
-  </section>
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-dialog-title">
+    <button class="detail-dialog__close" type="button" data-action="close-dialog" aria-label="关闭详情">关闭</button>
+    <p class="eyebrow" id="detail-dialog-kicker">SYSTEM DETAIL</p>
+    <h2 id="detail-dialog-title">系统详情</h2>
+    <div id="detail-dialog-body"></div>
+  </dialog>
 
-  <!-- 12. Thanks -->
-  <section class="slide center tc" data-title="谢谢">
-    <div>
-      <h1 class="h1 anim-fade-up" data-anim="fade-up" style="font-size:120px;line-height:1"><span class="gradient-text">Thanks</span></h1>
-      <p class="lede" style="margin:18px auto 0">逻辑驱动 · 数据支撑 · 结果导向 · 持续学习</p>
-      <div class="row mt-l" style="justify-content:center;gap:32px">
-        <div class="dim"><b>董剑铭（初九）</b> · 产品经理</div>
-        <div class="dim">杭州 · 8 年产品经验 · INTJ</div>
-      </div>
-    </div>
-    <div class="deck-footer"><span class="dim2">董剑铭 · 2026</span><span class="slide-number" data-current="11" data-total="11"></span></div>
-  </section>
+  <template id="detail-oms">
+    <p>OMS 面向客户，对接 Temu、Shein、妙手、马帮等平台与工具，承接客户侧订单与履约入口。</p>
+  </template>
+  <template id="detail-omp">
+    <p>OMP 面向运营，覆盖客户与仓库入驻、物流商对接、定价管理和履约监控。</p>
+  </template>
+  <template id="detail-wms">
+    <p>WMS 面向仓库，覆盖入库、出库、库存管理等库内作业，并通过代理仓模式承接内部业务。</p>
+  </template>
 
-</div>
-<script>
-(function(){
-  var base=document.body.getAttribute("data-theme-base")||"html-ppt/assets/themes/";
-  var themes=document.body.getAttribute("data-themes").split(",").map(function(s){return s.trim()}).filter(Boolean);
-  if(themes.length>1){
-    var last=sessionStorage.getItem("html-ppt-theme");
-    var pool=themes.filter(function(t){return t!==last});
-    var pick=pool[Math.floor(Math.random()*pool.length)];
-    sessionStorage.setItem("html-ppt-theme",pick);
-    document.documentElement.setAttribute("data-theme",pick);
-    var link=document.getElementById("theme-link");
-    if(link) link.href=base+pick+".css";
-    document.querySelectorAll(".dim2").forEach(function(el){el.textContent=pick});
-  }
-})();
-</script>
-<script src="html-ppt/assets/runtime.js"></script>
-<script>
-(function(){
-  /* touch swipe with damping */
-  var tx0=0,ty0=0,swiping=false;
-  document.addEventListener('touchstart',function(e){tx0=e.changedTouches[0].clientX;ty0=e.changedTouches[0].clientY},{passive:true});
-  document.addEventListener('touchend',function(e){
-    if(swiping) return;
-    var dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;
-    if(Math.abs(dy)>80&&Math.abs(dy)>Math.abs(dx)){
-      swiping=true;
-      document.dispatchEvent(new KeyboardEvent('keydown',{key:dy<0?'ArrowRight':'ArrowLeft',bubbles:true}));
-      setTimeout(function(){swiping=false},600);
-    }else if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)){
-      swiping=true;
-      document.dispatchEvent(new KeyboardEvent('keydown',{key:dx<0?'ArrowRight':'ArrowLeft',bubbles:true}));
-      setTimeout(function(){swiping=false},600);
-    }
-  },{passive:true});
+  <noscript>
+    <div class="noscript-note">当前浏览器未启用 JavaScript。你仍可向下滚动阅读全部 11 个章节。</div>
+  </noscript>
 
-  var pb=document.querySelector('.progress-bar');
-  if(pb) pb.style.display='none';
-  var slides=document.querySelectorAll('.slide');
-  var total=slides.length;
-  var t=document.createElement("div");
-  t.className="nav-toast";
-  var isMobile=window.innerWidth<=768;
-  t.innerHTML='<div class="fill"></div><div class="txt">'+(isMobile?'上下滑动翻页':'按 ← → 翻页')+'</div>';
-  document.body.appendChild(t);
-  var fill=t.querySelector('.fill');
-  var txt=t.querySelector('.txt');
-  function changeTheme(){
-    var base=document.body.getAttribute("data-theme-base")||"html-ppt/assets/themes/";
-    var themes=document.body.getAttribute("data-themes").split(",").map(function(s){return s.trim()}).filter(Boolean);
-    var current=document.documentElement.getAttribute("data-theme");
-    var pool=themes.filter(function(t){return t!==current});
-    var pick=pool[Math.floor(Math.random()*pool.length)];
-    sessionStorage.setItem("html-ppt-theme",pick);
-    document.documentElement.setAttribute("data-theme",pick);
-    var link=document.getElementById("theme-link");
-    if(link) link.href=base+pick+".css";
-    document.querySelectorAll(".dim2").forEach(function(el){el.textContent=pick});
-  }
-  function goHome(){
-    changeTheme();
-    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}));
-  }
-  function update(){
-    var cur=document.querySelector('.slide.is-active');
-    var idx=Array.prototype.indexOf.call(slides,cur);
-    fill.style.width=(idx<1?0:(idx/(total-1)*100))+'%';
-    if(idx===total-1){
-      t.style.cursor='pointer';
-      t.style.pointerEvents='auto';
-      txt.textContent='回到首页';
-      t.onclick=goHome;
-    }else{
-      t.style.cursor='pointer';
-      t.style.pointerEvents='auto';
-      txt.textContent=isMobile?'上下滑动翻页':'按 ← → 翻页';
-      t.onclick=changeTheme;
-    }
-  }
-  update();
-  requestAnimationFrame(function(){t.classList.add("show")});
-  var deck=document.querySelector('.deck');
-  if(deck){new MutationObserver(update).observe(deck,{attributes:true,subtree:true,attributeFilter:['class']})}
-})();
-</script>
-</body></html>
+  <script src="assets/quantum-runtime.js"></script>
+  <script src="assets/quantum-canvas.js"></script>
+</body>
+</html>
