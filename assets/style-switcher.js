@@ -3,7 +3,7 @@
 
   const root = document.documentElement;
   const storageKey = "djm-portfolio-style";
-  const validStyles = new Set(["portrait", "quantum"]);
+  const validStyles = new Set(["portrait", "quantum", "terrain"]);
   const experienceRoots = new Map(
     Array.from(document.querySelectorAll("[data-experience-root]")).map((element) => [element.dataset.experienceRoot, element])
   );
@@ -11,9 +11,9 @@
   const directLinks = Array.from(document.querySelectorAll("[data-style-link]"));
   const skipLink = document.getElementById("skip-link");
   const themeColor = document.getElementById("theme-color");
-  const themes = { portrait: "#0a0907", quantum: "#050810" };
+  const themes = { portrait: "#0a0907", quantum: "#050810", terrain: "#a89474" };
 
-  if (experienceRoots.size !== 2 || controls.length !== 2) return;
+  if (experienceRoots.size !== 3 || controls.length !== 3) return;
 
   function readStyle() {
     try {
@@ -34,9 +34,9 @@
 
   function replaceHash(style) {
     const current = decodeURIComponent(window.location.hash.slice(1));
-    const next = style === "portrait"
-      ? (current.startsWith("portrait-") ? current : "portrait-00")
-      : (current.startsWith("scene-") ? current : "scene-01");
+    const defaultHashes = { portrait: "portrait-00", quantum: "scene-01", terrain: "terrain-00" };
+    const prefixes = { portrait: "portrait-", quantum: "scene-", terrain: "terrain-" };
+    const next = current.startsWith(prefixes[style]) ? current : defaultHashes[style];
     if (current === next) return;
     try {
       history.replaceState(null, "", `#${next}`);
@@ -63,7 +63,7 @@
       if (selected && focus) control.focus();
     });
 
-    if (skipLink) skipLink.href = nextStyle === "portrait" ? "#portrait-00" : "#scene-01";
+    if (skipLink) skipLink.href = { portrait: "#portrait-00", quantum: "#scene-01", terrain: "#terrain-00" }[nextStyle];
     if (themeColor) themeColor.content = themes[nextStyle];
     replaceHash(nextStyle);
     if (persist) persistStyle(nextStyle);
@@ -71,8 +71,10 @@
     window.QuantumExperience?.setActive(nextStyle === "quantum");
     window.QuantumCanvas?.setActive(nextStyle === "quantum");
     window.PortraitExperience?.setActive(nextStyle === "portrait");
+    window.TerrainExperience?.setActive(nextStyle === "terrain");
 
     if (nextStyle === "portrait") window.PortraitExperience?.refreshTitle();
+    if (nextStyle === "terrain") window.TerrainExperience?.refreshTitle();
 
     window.dispatchEvent(new CustomEvent("portfolio:experiencechange", {
       detail: { experience: nextStyle }

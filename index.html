@@ -11,7 +11,7 @@
     document.documentElement.classList.add('js');
     try {
       const savedStyle = localStorage.getItem('djm-portfolio-style');
-      document.documentElement.dataset.experience = savedStyle === 'quantum' ? 'quantum' : 'portrait';
+      document.documentElement.dataset.experience = ['portrait', 'quantum', 'terrain'].includes(savedStyle) ? savedStyle : 'portrait';
     } catch (_) {
       document.documentElement.dataset.experience = 'portrait';
     }
@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="html-ppt/assets/fonts.css">
   <link rel="stylesheet" href="assets/quantum.css">
   <link rel="stylesheet" href="assets/portrait.css">
+  <link rel="stylesheet" href="assets/terrain.css">
 </head>
 <body data-motion="full">
   <a class="skip-link" id="skip-link" href="#portrait-00">跳到主要内容</a>
@@ -30,6 +31,9 @@
     </button>
     <button type="button" data-style-choice="quantum" aria-pressed="false">
       <span>02</span> 量子界面
+    </button>
+    <button type="button" data-style-choice="terrain" aria-pressed="false">
+      <span>03</span> 大地档案
     </button>
   </div>
 
@@ -634,6 +638,148 @@
     </nav>
   </div>
 
+  <div id="terrain-experience" class="terrain-experience" data-experience-root="terrain" hidden>
+    <div class="terrain-noise" aria-hidden="true"></div>
+    <div class="terrain-cursor" aria-hidden="true"></div>
+
+    <header class="terrain-header" aria-label="大地档案导航">
+      <a href="#terrain-00" data-terrain-target="terrain-00" aria-label="返回大地档案序章">DJM / TERRAIN ARCHIVE</a>
+      <div class="terrain-header__status" aria-live="polite">
+        <span data-terrain-index>00</span><i aria-hidden="true"></i><span data-terrain-title-label>序章</span>
+      </div>
+      <p>30.2741° N · 120.1551° E</p>
+    </header>
+
+    <main id="terrain-content" class="terrain-main">
+      <section class="terrain-chapter terrain-hero is-visible" id="terrain-00" data-terrain-chapter="00" data-terrain-title="序章" aria-labelledby="terrain-00-title">
+        <div class="terrain-hero__topline" data-terrain-reveal>
+          <p class="terrain-kicker">PRODUCT SYSTEM TOPOGRAPHY</p>
+          <p class="terrain-coordinate">HANGZHOU · 2017—NOW</p>
+        </div>
+        <h1 class="terrain-hero__title" id="terrain-00-title" data-terrain-reveal><span>大地</span><span>档案</span></h1>
+        <div class="terrain-hero__map" aria-hidden="true">
+          <svg viewBox="0 0 720 720" role="presentation">
+            <path d="M83 302c20-94 98-172 192-190 106-20 230 18 292 107 69 99 55 241-24 333-73 85-203 121-309 83C124 596 59 486 76 374c4-27 3-47 7-72Z"/>
+            <path d="M116 314c18-79 83-145 165-161 89-17 192 15 244 89 58 83 47 201-20 278-62 72-169 101-258 69-92-34-146-126-132-219 4-22-2-34 1-56Z"/>
+            <path d="M153 324c15-63 67-116 133-129 71-14 154 12 195 72 47 66 38 160-16 222-49 57-135 81-206 55-74-27-117-101-106-175 3-17-2-28 0-45Z"/>
+            <path d="M190 337c12-49 53-90 104-100 55-11 120 9 152 55 36 52 29 125-13 173-39 45-106 63-161 43-58-21-91-78-82-136 2-14-2-22 0-35Z"/>
+            <path d="M229 350c9-34 37-63 73-70 38-7 84 7 106 39 25 36 20 87-9 121-27 31-74 44-113 30-40-15-64-55-57-96 2-10-1-15 0-24Z"/>
+            <path d="M271 365c6-20 22-36 43-40 23-5 49 4 62 23 15 21 12 51-5 70-16 19-44 26-67 18-24-9-38-32-34-56 1-6 0-10 1-15Z"/>
+            <path d="M35 580c111-74 192-83 280-47 91 37 187 26 370-93"/>
+            <path d="M18 626c116-77 215-98 310-58 99 41 204 30 376-82"/>
+            <circle cx="345" cy="384" r="4"/>
+          </svg>
+          <span class="terrain-hero__pin"></span>
+        </div>
+        <div class="terrain-hero__manifesto" data-terrain-reveal>
+          <p>产品不是一张页面，<br>而是复杂世界的地图。</p>
+          <footer><span class="terrain-label">董剑铭 / 初九</span><span class="terrain-label">8 年产品经验</span></footer>
+        </div>
+        <a class="terrain-scroll-mark" href="#terrain-01" data-terrain-target="terrain-01"><i aria-hidden="true"></i><span>ENTER THE TERRAIN</span></a>
+      </section>
+
+      <section class="terrain-chapter terrain-map" id="terrain-01" data-terrain-chapter="01" data-terrain-title="能力地形" aria-labelledby="terrain-01-title">
+        <header class="terrain-section-head">
+          <p class="terrain-index" data-terrain-reveal>01 / CAPABILITY MAP</p>
+          <h2 id="terrain-01-title" data-terrain-reveal>能力不是清单，<br>是彼此相连的<em>地形。</em></h2>
+          <div class="terrain-section-head__meta" data-terrain-reveal><span class="terrain-coordinate">ALT. 001—004</span><p>以供应链全链路为地基，把现场、流程、系统与结果连接成可持续迭代的产品结构。</p></div>
+        </header>
+        <div class="terrain-map__stage" data-terrain-reveal>
+          <div class="terrain-map__rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="terrain-map__center"><strong>产品系统</strong><small>SYSTEM CORE</small></div>
+          <button class="terrain-node is-active" type="button" data-terrain-node="WMS：深入仓内作业现场，把入库、出库、库存与异常处理变成可执行系统。"><span>NODE 01 / OPERATION</span><strong>WMS</strong></button>
+          <button class="terrain-node" type="button" data-terrain-node="SCM：把供应、仓储、履约与多角色协同连接成一条可观测的业务链路。"><span>NODE 02 / NETWORK</span><strong>SCM</strong></button>
+          <button class="terrain-node" type="button" data-terrain-node="SaaS：围绕客户、运营和仓库建立可配置、可复制、可增长的产品能力。"><span>NODE 03 / SCALE</span><strong>SaaS</strong></button>
+          <button class="terrain-node" type="button" data-terrain-node="AI：重构从想法、PRD、评审、UI、原型到标注的产品交付链路。"><span>NODE 04 / EVOLUTION</span><strong>AI</strong></button>
+          <p class="terrain-map__caption" data-terrain-caption>WMS：深入仓内作业现场，把入库、出库、库存与异常处理变成可执行系统。</p>
+        </div>
+      </section>
+
+      <section class="terrain-chapter terrain-route" id="terrain-02" data-terrain-chapter="02" data-terrain-title="路径坐标" data-terrain-tone="dark" aria-labelledby="terrain-02-title">
+        <header class="terrain-section-head">
+          <p class="terrain-index" data-terrain-reveal>02 / ROUTE COORDINATES</p>
+          <h2 id="terrain-02-title" data-terrain-reveal>从增长前线，<br>走到履约<em>深处。</em></h2>
+          <div class="terrain-section-head__meta" data-terrain-reveal><span class="terrain-coordinate">ROUTE · 2017—NOW</span><p>每一次迁移都不是换一张地图，而是让理解业务的尺度继续扩大。</p></div>
+        </header>
+        <ol class="terrain-route__line">
+          <li class="terrain-stop" data-terrain-reveal><time>2017—2020</time><h3>早稻科技</h3><p><span>支付宝小程序核心负责人</span><br>信用租赁 · 用户增长 · 数据驱动</p></li>
+          <li class="terrain-stop" data-terrain-reveal><time>2021—2022</time><h3>促聚科技</h3><p><span>WMS / SCM 产品负责人</span><br>CJdropshipping · 美国市场</p></li>
+          <li class="terrain-stop" data-terrain-reveal><time>2022—2024</time><h3>直行便</h3><p><span>WMS &amp; TMS 产品经理</span><br>日本市场 · 仓储效能提升</p></li>
+          <li class="terrain-stop" data-terrain-reveal><time>2024—至今</time><h3>端点科技</h3><p><span>ShipperGrid 产品线</span><br>海外仓 SaaS · 战略转型</p></li>
+        </ol>
+        <p class="terrain-route__quote" data-terrain-reveal>“真正的产品判断，来自走进现场之后仍然成立的逻辑。”</p>
+      </section>
+
+      <section class="terrain-chapter terrain-strata" id="terrain-03" data-terrain-chapter="03" data-terrain-title="系统剖面" aria-labelledby="terrain-03-title">
+        <header class="terrain-section-head">
+          <p class="terrain-index" data-terrain-reveal>03 / SYSTEM STRATA</p>
+          <h2 id="terrain-03-title" data-terrain-reveal>一套系统，<br>由四层地质<em>共同承重。</em></h2>
+          <div class="terrain-section-head__meta" data-terrain-reveal><span class="terrain-coordinate">SECTION A—D</span><p>从问题定义到结果复盘，每一层都必须能与真实业务相互校验。</p></div>
+        </header>
+        <div class="terrain-strata__stack">
+          <article class="terrain-layer" data-terrain-reveal><span>LAYER 01</span><h3>需求地层</h3><div><p>从角色、场景、限制条件和目标结果中识别真正的问题。</p><small>DISCOVERY<br>RICE PRIORITY<br>BUSINESS VALUE</small></div></article>
+          <article class="terrain-layer" data-terrain-reveal><span>LAYER 02</span><h3>流程地层</h3><div><p>把业务动作、决策节点、异常路径与跨角色协同整理为完整链路。</p><small>WORKFLOW<br>EXCEPTION<br>COLLABORATION</small></div></article>
+          <article class="terrain-layer" data-terrain-reveal><span>LAYER 03</span><h3>数据地层</h3><div><p>让效率、时效、准确率与业务价值成为产品改变的证据。</p><small>METRICS<br>OBSERVABILITY<br>VALIDATION</small></div></article>
+          <article class="terrain-layer" data-terrain-reveal><span>LAYER 04</span><h3>交付地层</h3><div><p>用 AI 与标准化方法缩短从想法、PRD 到原型和标注的距离。</p><small>PRD<br>REVIEW<br>PROTOTYPE</small></div></article>
+        </div>
+      </section>
+
+      <section class="terrain-chapter terrain-landmarks" id="terrain-04" data-terrain-chapter="04" data-terrain-title="项目地标" data-terrain-tone="dark" aria-labelledby="terrain-04-title">
+        <header class="terrain-section-head">
+          <p class="terrain-index" data-terrain-reveal>04 / PROJECT LANDMARKS</p>
+          <h2 id="terrain-04-title" data-terrain-reveal>五处地标，<br>记录系统<em>发生改变。</em></h2>
+          <div class="terrain-section-head__meta" data-terrain-reveal><span class="terrain-coordinate">SITE 01—05</span><p>横向进入项目档案。每一处地标都对应真实业务、系统动作与可验证结果。</p></div>
+        </header>
+        <div class="terrain-landmarks__controls"><button type="button" data-terrain-prev>PREV</button><button type="button" data-terrain-next>NEXT</button></div>
+        <div class="terrain-ledger" data-terrain-ledger>
+          <article class="terrain-site" data-site="01"><header><span>SITE 01</span><time>2024—NOW</time></header><h3>ShipperGrid</h3><p class="terrain-site__type">OVERSEAS WAREHOUSE SAAS</p><div class="terrain-site__body"><p>围绕客户、运营与仓库三类核心角色，构建 OMS / OMP / WMS 产品体系。</p><ul><li>OMS</li><li>OMP</li><li>WMS</li><li>SAAS</li></ul></div></article>
+          <article class="terrain-site" data-site="02"><header><span>SITE 02</span><time>2022—2024</time></header><h3>直行便 WMS</h3><p class="terrain-site__type">WAREHOUSE EFFICIENCY · JAPAN</p><div class="terrain-site__body"><p>深入仓储作业与 SOP，通过系统优化持续提升仓内履约效率。</p><ul><li>效率提升 400%</li><li>WMS</li><li>TMS</li></ul></div></article>
+          <article class="terrain-site" data-site="03"><header><span>SITE 03</span><time>2021—2022</time></header><h3>CJdropshipping</h3><p class="terrain-site__type">WMS + SCM · USA</p><div class="terrain-site__body"><p>支持日订单量 2W+ 的仓储与供应链体系，24 小时出库达标率达到 99%+。</p><ul><li>99%+</li><li>2W+ / DAY</li><li>MULTI-WAREHOUSE</li></ul></div></article>
+          <article class="terrain-site" data-site="04"><header><span>SITE 04</span><time>2017—2020</time></header><h3>机蜜增长体系</h3><p class="terrain-site__type">ALIPAY MINI PROGRAM</p><div class="terrain-site__body"><p>围绕收藏、留存与转化建立增长体系，累计收藏人数达到 184 万。</p><ul><li>184 万</li><li>28 次 TOP 10</li><li>GROWTH</li></ul></div></article>
+          <article class="terrain-site" data-site="05"><header><span>SITE 05</span><time>CONTINUOUS</time></header><h3>AI 产品实践</h3><p class="terrain-site__type">DELIVERY SYSTEM</p><div class="terrain-site__body"><p>用 AI 重构想法、PRD、评审、UI、原型到自动标注的产品交付链路。</p><ul><li>PRD SKILL</li><li>REVIEW SKILL</li><li>PROTOTYPE</li></ul></div></article>
+        </div>
+      </section>
+
+      <section class="terrain-chapter terrain-elevation" id="terrain-05" data-terrain-chapter="05" data-terrain-title="结果海拔" aria-labelledby="terrain-05-title">
+        <header class="terrain-section-head">
+          <p class="terrain-index" data-terrain-reveal>05 / RESULT ELEVATION</p>
+          <h2 id="terrain-05-title" data-terrain-reveal>改变要被感知，<br>也要能被<em>测量。</em></h2>
+          <div class="terrain-section-head__meta" data-terrain-reveal><span class="terrain-coordinate">ALTITUDE · VERIFIED</span><p>数字不是装饰，而是产品是否真正穿过复杂业务、抵达结果的海拔标记。</p></div>
+        </header>
+        <div class="terrain-elevation__grid" data-terrain-reveal>
+          <article class="terrain-altitude"><span>ALT. 0400 / EFFICIENCY</span><strong data-terrain-metric="400">400%</strong><p>直行便仓储作业效率提升，以系统、流程和现场协同推动结果发生。</p></article>
+          <article class="terrain-altitude"><span>ALT. 0099 / FULFILLMENT</span><strong data-terrain-metric="99">99%+</strong><p>CJdropshipping 24 小时出库达标率，承接日订单量 2W+。</p></article>
+          <article class="terrain-altitude"><span>ALT. 0184 / GROWTH</span><strong data-terrain-metric="184">184 万</strong><p>机蜜支付宝小程序累计收藏人数，28 次进入收藏榜前 10。</p></article>
+        </div>
+        <div class="terrain-elevation__mountain" aria-hidden="true"><svg viewBox="0 0 1440 620" preserveAspectRatio="none"><path d="M0 612 196 488 302 520 507 298 619 398 790 146 946 346 1073 258 1254 480 1440 394"/><path d="M0 594 188 470 298 506 503 280 623 382 792 126 950 329 1075 241 1261 461 1440 375"/><path d="M0 570 179 447 292 487 495 257 628 360 795 101 957 305 1081 215 1270 436 1440 348"/></svg></div>
+      </section>
+
+      <section class="terrain-chapter terrain-finale" id="terrain-06" data-terrain-chapter="06" data-terrain-title="开放边界" data-terrain-tone="dark" aria-labelledby="terrain-06-title">
+        <div class="terrain-finale__portrait"><img src="assets/images/dong-jianming-portrait.jpg" alt="董剑铭身穿深绿色西装、佩戴眼镜并微笑的肖像"></div>
+        <div class="terrain-finale__copy">
+          <p class="terrain-index" data-terrain-reveal>06 / OPEN BOUNDARY · DONG JIANMING</p>
+          <h2 id="terrain-06-title" data-terrain-reveal>地图未完，<em>继续向前。</em></h2>
+          <footer class="terrain-finale__footer" data-terrain-reveal>
+            <p>逻辑驱动 · 数据支撑 · 结果导向 · 持续学习</p>
+            <div class="terrain-finale__actions"><button type="button" data-terrain-target="terrain-00">回到序章</button><button type="button" data-style-link="portrait">人物叙事</button><button type="button" data-style-link="quantum">量子界面</button></div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <nav class="terrain-rail" aria-label="大地档案章节">
+      <a href="#terrain-00" data-terrain-nav="terrain-00" aria-label="序章" aria-current="page">00</a>
+      <a href="#terrain-01" data-terrain-nav="terrain-01" aria-label="能力地形">01</a>
+      <a href="#terrain-02" data-terrain-nav="terrain-02" aria-label="路径坐标">02</a>
+      <a href="#terrain-03" data-terrain-nav="terrain-03" aria-label="系统剖面">03</a>
+      <a href="#terrain-04" data-terrain-nav="terrain-04" aria-label="项目地标">04</a>
+      <a href="#terrain-05" data-terrain-nav="terrain-05" aria-label="结果海拔">05</a>
+      <a href="#terrain-06" data-terrain-nav="terrain-06" aria-label="开放边界">06</a>
+    </nav>
+    <div class="terrain-progress" aria-hidden="true"><span data-terrain-progress></span></div>
+  </div>
+
+
   <noscript>
     <div class="noscript-note">当前浏览器未启用 JavaScript。你仍可向下滚动阅读网站内容。</div>
   </noscript>
@@ -641,6 +787,7 @@
   <script src="assets/quantum-runtime.js"></script>
   <script src="assets/quantum-canvas.js"></script>
   <script src="assets/portrait-runtime.js"></script>
+  <script src="assets/terrain-runtime.js"></script>
   <script src="assets/style-switcher.js"></script>
 </body>
 </html>

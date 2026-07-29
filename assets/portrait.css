@@ -15,8 +15,9 @@
 }
 
 [data-experience-root][hidden] { display: none !important; }
-html[data-experience="portrait"] [data-experience-root="quantum"],
-html[data-experience="quantum"] [data-experience-root="portrait"] { display: none; }
+html[data-experience="portrait"] [data-experience-root]:not([data-experience-root="portrait"]),
+html[data-experience="quantum"] [data-experience-root]:not([data-experience-root="quantum"]),
+html[data-experience="terrain"] [data-experience-root]:not([data-experience-root="terrain"]) { display: none; }
 
 .style-switcher {
   position: fixed;

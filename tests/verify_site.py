@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static structure checks for the dual-style portfolio."""
+"""Static structure checks for the three-style portfolio."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ class PortfolioParser(HTMLParser):
         super().__init__()
         self.scenes: list[dict[str, str]] = []
         self.portrait_chapters: list[dict[str, str]] = []
+        self.terrain_chapters: list[dict[str, str]] = []
         self.stylesheets: list[str] = []
         self.scripts: list[str] = []
         self.chapter_targets: list[str] = []
@@ -28,6 +29,7 @@ class PortfolioParser(HTMLParser):
         self.has_fullscreen_control = False
         self.has_main_content = False
         self.has_portrait_content = False
+        self.has_terrain_content = False
         self.canvas_is_hidden_from_accessibility = False
         self._ignored_depth = 0
 
@@ -60,6 +62,16 @@ class PortfolioParser(HTMLParser):
                 }
             )
 
+        if tag == "section" and "terrain-chapter" in classes:
+            self.terrain_chapters.append(
+                {
+                    "id": data.get("id", ""),
+                    "chapter": data.get("data-terrain-chapter", ""),
+                    "title": data.get("data-terrain-title", ""),
+                    "labelledby": data.get("aria-labelledby", ""),
+                }
+            )
+
         if data.get("data-experience-root"):
             self.experience_roots[data["data-experience-root"]] = data
 
@@ -83,6 +95,9 @@ class PortfolioParser(HTMLParser):
 
         if data.get("id") == "portrait-content":
             self.has_portrait_content = True
+
+        if data.get("id") == "terrain-content":
+            self.has_terrain_content = True
 
         if data.get("data-action") == "toggle-motion":
             self.has_motion_control = bool(data.get("aria-label") or data.get("title"))
@@ -138,11 +153,11 @@ def main() -> int:
         "every scene must reference its title with aria-labelledby",
     )
 
-    require(set(parser.experience_roots) == {"quantum", "portrait"}, "both experience roots are required")
-    require(len(parser.style_controls) == 2, "exactly two style controls are required")
+    require(set(parser.experience_roots) == {"quantum", "portrait", "terrain"}, "all three experience roots are required")
+    require(len(parser.style_controls) == 3, "exactly three style controls are required")
     require(
-        {control["data-style-choice"] for control in parser.style_controls} == {"quantum", "portrait"},
-        "style controls must target quantum and portrait",
+        {control["data-style-choice"] for control in parser.style_controls} == {"quantum", "portrait", "terrain"},
+        "style controls must target quantum, portrait, and terrain",
     )
     require(all(control.get("aria-pressed") for control in parser.style_controls), "style controls need aria-pressed")
 
@@ -157,6 +172,18 @@ def main() -> int:
         "every portrait chapter must reference its title",
     )
 
+    expected_terrain_ids = [f"terrain-{index:02d}" for index in range(7)]
+    require(len(parser.terrain_chapters) == 7, f"expected 7 terrain chapters, found {len(parser.terrain_chapters)}")
+    require(
+        [chapter["id"] for chapter in parser.terrain_chapters] == expected_terrain_ids,
+        "terrain chapter IDs are invalid",
+    )
+    require(all(chapter["title"] for chapter in parser.terrain_chapters), "every terrain chapter needs a title")
+    require(
+        all(chapter["labelledby"] == f"{chapter['id']}-title" for chapter in parser.terrain_chapters),
+        "every terrain chapter must reference its title",
+    )
+
     require(len(parser.portrait_images) >= 1, "portrait experience needs the supplied portrait")
     require(
         all(image.get("src") == "assets/images/dong-jianming-portrait.jpg" for image in parser.portrait_images),
@@ -165,12 +192,13 @@ def main() -> int:
     require(all(image.get("alt") for image in parser.portrait_images), "portrait images need descriptive alt text")
     require((ROOT / "assets/images/dong-jianming-portrait.jpg").is_file(), "portrait asset is missing")
 
-    for stylesheet in ("assets/quantum.css", "assets/portrait.css"):
+    for stylesheet in ("assets/quantum.css", "assets/portrait.css", "assets/terrain.css"):
         require(stylesheet in parser.stylesheets, f"stylesheet is missing: {stylesheet}")
     for script in (
         "assets/quantum-runtime.js",
         "assets/quantum-canvas.js",
         "assets/portrait-runtime.js",
+        "assets/terrain-runtime.js",
         "assets/style-switcher.js",
     ):
         require(script in parser.scripts, f"runtime is missing: {script}")
@@ -195,6 +223,7 @@ def main() -> int:
     require(parser.has_skip_link, "skip link is missing")
     require(parser.has_main_content, "quantum main content landmark is missing")
     require(parser.has_portrait_content, "portrait main content landmark is missing")
+    require(parser.has_terrain_content, "terrain main content landmark is missing")
     require(parser.has_motion_control, "labelled motion control is missing")
     require(parser.has_fullscreen_control, "labelled fullscreen control is missing")
     require(parser.canvas_is_hidden_from_accessibility, "decorative canvas must be aria-hidden")
@@ -203,7 +232,8 @@ def main() -> int:
     print(
         "Portfolio verification passed: "
         f"{len(parser.scenes)} quantum scenes, {len(parser.portrait_chapters)} portrait chapters, "
-        f"{len(parser.stylesheets)} stylesheets, {len(parser.scripts)} scripts."
+        f"{len(parser.terrain_chapters)} terrain chapters, {len(parser.stylesheets)} stylesheets, "
+        f"{len(parser.scripts)} scripts."
     )
     return 0
 
