@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Dependency-free structural checks for the static portfolio site."""
+"""Static structure checks for the dual-style portfolio."""
+
 from __future__ import annotations
 
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
@@ -12,16 +13,21 @@ INDEX = ROOT / "index.html"
 
 class PortfolioParser(HTMLParser):
     def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
+        super().__init__()
         self.scenes: list[dict[str, str]] = []
+        self.portrait_chapters: list[dict[str, str]] = []
         self.stylesheets: list[str] = []
         self.scripts: list[str] = []
         self.chapter_targets: list[str] = []
+        self.experience_roots: dict[str, dict[str, str]] = {}
+        self.style_controls: list[dict[str, str]] = []
+        self.portrait_images: list[dict[str, str]] = []
         self.text_parts: list[str] = []
         self.has_skip_link = False
         self.has_motion_control = False
         self.has_fullscreen_control = False
         self.has_main_content = False
+        self.has_portrait_content = False
         self.canvas_is_hidden_from_accessibility = False
         self._ignored_depth = 0
 
@@ -45,17 +51,38 @@ class PortfolioParser(HTMLParser):
                 }
             )
 
+        if tag == "section" and "portrait-chapter" in classes:
+            self.portrait_chapters.append(
+                {
+                    "id": data.get("id", ""),
+                    "chapter": data.get("data-portrait-chapter", ""),
+                    "labelledby": data.get("aria-labelledby", ""),
+                }
+            )
+
+        if data.get("data-experience-root"):
+            self.experience_roots[data["data-experience-root"]] = data
+
+        if tag == "button" and data.get("data-style-choice"):
+            self.style_controls.append(data)
+
+        if tag == "img" and "portrait-photo" in classes:
+            self.portrait_images.append(data)
+
         if tag == "link" and data.get("rel") == "stylesheet":
             self.stylesheets.append(data.get("href", ""))
 
         if tag == "script" and data.get("src"):
             self.scripts.append(data["src"])
 
-        if tag == "a" and "skip-link" in classes and data.get("href") == "#scene-01":
-            self.has_skip_link = True
+        if tag == "a" and "skip-link" in classes:
+            self.has_skip_link = bool(data.get("href"))
 
         if data.get("id") == "main-content":
             self.has_main_content = True
+
+        if data.get("id") == "portrait-content":
+            self.has_portrait_content = True
 
         if data.get("data-action") == "toggle-motion":
             self.has_motion_control = bool(data.get("aria-label") or data.get("title"))
@@ -111,16 +138,63 @@ def main() -> int:
         "every scene must reference its title with aria-labelledby",
     )
 
-    require("assets/quantum.css" in parser.stylesheets, "quantum stylesheet is missing")
-    require("assets/quantum-runtime.js" in parser.scripts, "quantum runtime is missing")
-    require("assets/quantum-canvas.js" in parser.scripts, "quantum canvas runtime is missing")
+    require(set(parser.experience_roots) == {"quantum", "portrait"}, "both experience roots are required")
+    require(len(parser.style_controls) == 2, "exactly two style controls are required")
+    require(
+        {control["data-style-choice"] for control in parser.style_controls} == {"quantum", "portrait"},
+        "style controls must target quantum and portrait",
+    )
+    require(all(control.get("aria-pressed") for control in parser.style_controls), "style controls need aria-pressed")
+
+    expected_portrait_ids = [f"portrait-{index:02d}" for index in range(7)]
+    require(len(parser.portrait_chapters) == 7, f"expected 7 portrait chapters, found {len(parser.portrait_chapters)}")
+    require(
+        [chapter["id"] for chapter in parser.portrait_chapters] == expected_portrait_ids,
+        "portrait chapter IDs are invalid",
+    )
+    require(
+        all(chapter["labelledby"] == f"{chapter['id']}-title" for chapter in parser.portrait_chapters),
+        "every portrait chapter must reference its title",
+    )
+
+    require(len(parser.portrait_images) >= 1, "portrait experience needs the supplied portrait")
+    require(
+        all(image.get("src") == "assets/images/dong-jianming-portrait.jpg" for image in parser.portrait_images),
+        "portrait images must use the project-local asset",
+    )
+    require(all(image.get("alt") for image in parser.portrait_images), "portrait images need descriptive alt text")
+    require((ROOT / "assets/images/dong-jianming-portrait.jpg").is_file(), "portrait asset is missing")
+
+    for stylesheet in ("assets/quantum.css", "assets/portrait.css"):
+        require(stylesheet in parser.stylesheets, f"stylesheet is missing: {stylesheet}")
+    for script in (
+        "assets/quantum-runtime.js",
+        "assets/quantum-canvas.js",
+        "assets/portrait-runtime.js",
+        "assets/style-switcher.js",
+    ):
+        require(script in parser.scripts, f"runtime is missing: {script}")
     require("html-ppt/assets/runtime.js" not in parser.scripts, "legacy html-ppt runtime is still loaded")
 
-    for required_text in ("8 年产品经验", "400%", "99%+", "OMS", "OMP", "WMS", "184 万"):
+    for required_text in (
+        "8 年产品经验",
+        "400%",
+        "99%+",
+        "OMS",
+        "OMP",
+        "WMS",
+        "184 万",
+        "ShipperGrid",
+        "直行便",
+        "CJdropshipping",
+        "机蜜",
+        "AI 产品实践",
+    ):
         require(required_text in parser.text, f"required source fact is missing: {required_text}")
 
-    require(parser.has_skip_link, "skip link to the first scene is missing")
-    require(parser.has_main_content, "main content landmark is missing")
+    require(parser.has_skip_link, "skip link is missing")
+    require(parser.has_main_content, "quantum main content landmark is missing")
+    require(parser.has_portrait_content, "portrait main content landmark is missing")
     require(parser.has_motion_control, "labelled motion control is missing")
     require(parser.has_fullscreen_control, "labelled fullscreen control is missing")
     require(parser.canvas_is_hidden_from_accessibility, "decorative canvas must be aria-hidden")
@@ -128,7 +202,7 @@ def main() -> int:
 
     print(
         "Portfolio verification passed: "
-        f"{len(parser.scenes)} scenes, {len(parser.chapter_targets)} chapter controls, "
+        f"{len(parser.scenes)} quantum scenes, {len(parser.portrait_chapters)} portrait chapters, "
         f"{len(parser.stylesheets)} stylesheets, {len(parser.scripts)} scripts."
     )
     return 0

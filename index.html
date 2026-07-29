@@ -4,15 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="董剑铭（初九）的个人介绍：8 年产品经验，专注供应链全链路、WMS、SCM、海外仓 SaaS 与 AI 产品交付。">
-  <meta name="theme-color" content="#050810">
+  <meta name="theme-color" id="theme-color" content="#0a0907">
   <title>董剑铭（初九）· 产品经理</title>
-  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+    try {
+      const savedStyle = localStorage.getItem('djm-portfolio-style');
+      document.documentElement.dataset.experience = savedStyle === 'quantum' ? 'quantum' : 'portrait';
+    } catch (_) {
+      document.documentElement.dataset.experience = 'portrait';
+    }
+  </script>
   <link rel="stylesheet" href="html-ppt/assets/fonts.css">
   <link rel="stylesheet" href="assets/quantum.css">
+  <link rel="stylesheet" href="assets/portrait.css">
 </head>
 <body data-motion="full">
-  <a class="skip-link" href="#scene-01">跳到主要内容</a>
+  <a class="skip-link" id="skip-link" href="#portrait-00">跳到主要内容</a>
 
+  <div class="style-switcher" role="group" aria-label="网站视觉风格">
+    <span class="style-switcher__signal" aria-hidden="true"></span>
+    <button type="button" data-style-choice="portrait" aria-pressed="true">
+      <span>01</span> 人物叙事
+    </button>
+    <button type="button" data-style-choice="quantum" aria-pressed="false">
+      <span>02</span> 量子界面
+    </button>
+  </div>
+
+  <div id="quantum-experience" class="quantum-experience" data-experience-root="quantum" hidden>
   <canvas id="quantum-canvas" aria-hidden="true"></canvas>
   <div class="ambient-grid" aria-hidden="true"></div>
   <div class="scanline" aria-hidden="true"></div>
@@ -429,11 +450,197 @@
     <p>WMS 面向仓库，覆盖入库、出库、库存管理等库内作业，并通过代理仓模式承接内部业务。</p>
   </template>
 
+  </div>
+
+  <div id="portrait-experience" class="portrait-experience" data-experience-root="portrait">
+    <div class="portrait-grain" aria-hidden="true"></div>
+    <div class="portrait-cursor-glow" aria-hidden="true"></div>
+
+    <header class="portrait-header" aria-label="人物叙事导航">
+      <a class="portrait-monogram" href="#portrait-00" data-portrait-target="portrait-00" aria-label="返回人物叙事开场">
+        <span>DJM</span><small>PERSONAL ARCHIVE</small>
+      </a>
+      <div class="portrait-header__status" aria-live="polite">
+        <span data-portrait-index>00</span>
+        <span data-portrait-title-label>开场</span>
+      </div>
+      <p>HANGZHOU · 2017—NOW</p>
+    </header>
+
+    <main id="portrait-content" class="portrait-main">
+      <section class="portrait-chapter portrait-hero is-visible" id="portrait-00" data-portrait-chapter="00" data-portrait-title="开场" aria-labelledby="portrait-00-title">
+        <div class="portrait-hero__media" data-portrait-parallax="0.32">
+          <img class="portrait-photo" src="assets/images/dong-jianming-portrait.jpg" alt="董剑铭身穿深绿色西装、佩戴眼镜并微笑的肖像">
+          <span class="portrait-hero__frame" aria-hidden="true"></span>
+        </div>
+        <div class="portrait-hero__wash" aria-hidden="true"></div>
+        <div class="portrait-hero__copy" data-portrait-parallax="0.12">
+          <p class="portrait-kicker"><span>PERSONAL ARCHIVE</span><span>PRODUCT MANAGER</span></p>
+          <h1 id="portrait-00-title"><span>董</span><span>剑铭</span></h1>
+          <p class="portrait-alias">CHU JIU / 初九</p>
+          <p class="portrait-hero__statement">把复杂业务，<br>变成可运行的产品系统。</p>
+        </div>
+        <dl class="portrait-hero__facts">
+          <div><dt>EXPERIENCE</dt><dd>8 年产品经验</dd></div>
+          <div><dt>DOMAIN</dt><dd>供应链全链路</dd></div>
+          <div><dt>FOCUS</dt><dd>WMS · SCM · SaaS · AI</dd></div>
+        </dl>
+        <a class="portrait-scroll-cue" href="#portrait-01" data-portrait-target="portrait-01"><span>SCROLL TO ENTER</span><i aria-hidden="true"></i></a>
+      </section>
+
+      <section class="portrait-chapter portrait-profile" id="portrait-01" data-portrait-chapter="01" data-portrait-title="人物档案" aria-labelledby="portrait-01-title">
+        <div class="portrait-sticky-media">
+          <div class="portrait-sticky-media__crop">
+            <img class="portrait-photo" src="assets/images/dong-jianming-portrait.jpg" alt="董剑铭身穿深绿色西装、佩戴眼镜并微笑的半身肖像">
+          </div>
+          <p><span>SUBJECT 001</span><span>HANGZHOU</span></p>
+        </div>
+        <div class="portrait-profile__content">
+          <p class="portrait-chapter-no">CHAPTER 01 / IDENTITY</p>
+          <h2 id="portrait-01-title">逻辑是骨架，<br><em>现场</em>是答案。</h2>
+          <p class="portrait-lead">产品经理，8 年产品经验。专注供应链全链路、WMS、SCM、跨境电商 SaaS 与 0→1 产品搭建。</p>
+          <div class="portrait-manifesto">
+            <p>不把产品当成功能清单，而是把业务动作、决策逻辑与结果指标连接成一套真正可运行的系统。</p>
+          </div>
+          <dl class="portrait-ledger">
+            <div><dt>NAME</dt><dd>董剑铭（初九）</dd></div>
+            <div><dt>LOCATION</dt><dd>杭州</dd></div>
+            <div><dt>EDUCATION</dt><dd>浙江工业大学 · 数字媒体技术</dd></div>
+            <div><dt>EXPERIENCE</dt><dd>2017 至今</dd></div>
+            <div><dt>PROFILE</dt><dd>INTJ（建筑师型）</dd></div>
+            <div><dt>DECISION</dt><dd>RICE 模型 · 业务价值导向</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="portrait-chapter portrait-career" id="portrait-02" data-portrait-chapter="02" data-portrait-title="职业轨迹" aria-labelledby="portrait-02-title">
+        <header class="portrait-section-heading">
+          <p class="portrait-chapter-no">CHAPTER 02 / CAREER ROUTE</p>
+          <h2 id="portrait-02-title">从增长现场，<br>走进履约深处。</h2>
+        </header>
+        <ol class="portrait-timeline">
+          <li><time>2017—2020</time><div><span>01</span><h3>早稻科技</h3><p>支付宝小程序核心负责人</p><small>信用租赁 · 用户增长 · 数据驱动</small></div></li>
+          <li><time>2021—2022</time><div><span>02</span><h3>促聚科技</h3><p>WMS / SCM 产品负责人</p><small>CJdropshipping · 美国市场</small></div></li>
+          <li><time>2022—2024</time><div><span>03</span><h3>直行便</h3><p>WMS & TMS 产品经理</p><small>日本市场 · 仓储效能提升</small></div></li>
+          <li class="is-current"><time>2024—至今</time><div><span>04</span><h3>端点科技</h3><p>ShipperGrid 产品线</p><small>海外仓 SaaS · 战略转型</small></div></li>
+        </ol>
+        <p class="portrait-career__summary">增长系统 <i>→</i> 供应链系统 <i>→</i> 仓储履约 <i>→</i> SaaS 与 AI</p>
+      </section>
+
+      <section class="portrait-chapter portrait-methods" id="portrait-03" data-portrait-chapter="03" data-portrait-title="方法系统" aria-labelledby="portrait-03-title">
+        <header class="portrait-section-heading portrait-section-heading--split">
+          <p class="portrait-chapter-no">CHAPTER 03 / OPERATING SYSTEM</p>
+          <h2 id="portrait-03-title">四套引擎，<br>拆解复杂问题。</h2>
+          <p>不是理论陈列，而是在 WMS / SCM 实战中反复验证的工作方法。</p>
+        </header>
+        <div class="portrait-method-grid">
+          <article><span>01 / FLOW</span><h3>水位-流速</h3><p>用入库波动、库存深度与出库波动理解仓库整体效率。</p><code>效率 = f（波动，深度，节奏）</code></article>
+          <article><span>02 / MODULAR</span><h3>乐高积木</h3><p>将物理动作数据化、决策逻辑规则化，形成可组合模块。</p><code>ACTION → DATA → RULE</code></article>
+          <article><span>03 / PRIORITY</span><h3>帕累托路径</h3><p>用关键少数抓住主要矛盾，优先处理最高价值路径。</p><code>20% INPUT → 80% IMPACT</code></article>
+          <article><span>04 / LEDGER</span><h3>平行账本</h3><p>同时校验业务动作与系统记录，让异常可以被追溯。</p><code>PHYSICAL ≈ DIGITAL</code></article>
+        </div>
+      </section>
+
+      <section class="portrait-chapter portrait-projects" id="portrait-04" data-portrait-chapter="04" data-portrait-title="项目档案" aria-labelledby="portrait-04-title">
+        <header class="portrait-section-heading portrait-projects__heading">
+          <p class="portrait-chapter-no">CHAPTER 04 / SELECTED FILES</p>
+          <h2 id="portrait-04-title">五份项目档案，<br>一条能力主线。</h2>
+          <p>横向浏览 / 纵向滚动均可进入档案</p>
+          <div class="portrait-film-controls" aria-label="项目档案翻页">
+            <button type="button" data-film-prev>PREV</button>
+            <button type="button" data-film-next>NEXT</button>
+          </div>
+        </header>
+        <div class="portrait-film" data-portrait-film>
+          <article class="portrait-file portrait-file--intro">
+            <span class="portrait-file__index">FILE INDEX</span>
+            <p>从商业化产品架构，到仓内效能、供应链协同、增长系统与 AI 交付。</p>
+            <strong>05</strong><small>SELECTED PROJECTS</small>
+          </article>
+          <article class="portrait-file">
+            <header><span>FILE 01</span><time>2024.10—2026.04</time></header>
+            <h3>ShipperGrid</h3><p class="portrait-file__type">海外仓履约 SaaS</p>
+            <p>从内部服务支撑走向外部商业化，完成产品化、平台化转型。</p>
+            <ul><li>0→1 规划全链路产品体系</li><li>ERP 拆分为 OMS、OMP、WMS</li><li>搭建 AI 辅助 PRD 流程</li></ul>
+            <footer>STANDARD SAAS / SYSTEM DECOUPLING</footer>
+          </article>
+          <article class="portrait-file portrait-file--metric">
+            <header><span>FILE 02</span><time>2022.06—2024.09</time></header>
+            <h3>直行便 WMS</h3><p class="portrait-file__type">日本市场 · 仓储全链路</p>
+            <strong class="portrait-metric" data-portrait-metric>400%</strong><small>出库效能提升</small>
+            <ul><li>入库时效缩短 50%</li><li>单日峰值 400 → 2000 单</li><li>现场、系统与 SOP 联动</li></ul>
+          </article>
+          <article class="portrait-file portrait-file--metric portrait-file--acid">
+            <header><span>FILE 03</span><time>2021.04—2022.06</time></header>
+            <h3>CJdropshipping</h3><p class="portrait-file__type">WMS + SCM · 美国市场</p>
+            <strong class="portrait-metric" data-portrait-metric>99%+</strong><small>24 小时出库达标率</small>
+            <ul><li>日订单量 2W+</li><li>仓储体系与供应链系统</li><li>跨团队协同与多仓监控</li></ul>
+          </article>
+          <article class="portrait-file portrait-file--metric portrait-file--warm">
+            <header><span>FILE 04</span><time>2017—2020</time></header>
+            <h3>机蜜增长体系</h3><p class="portrait-file__type">支付宝小程序 · 用户增长</p>
+            <strong class="portrait-metric" data-portrait-metric>184 万</strong><small>累计收藏人数</small>
+            <ul><li>28 次进入支付宝小程序收藏榜前 10</li><li>用户增长与数据驱动</li></ul>
+          </article>
+          <article class="portrait-file">
+            <header><span>FILE 05</span><time>CONTINUOUS</time></header>
+            <h3>AI 产品实践</h3><p class="portrait-file__type">PRODUCT DELIVERY SYSTEM</p>
+            <p>用 AI 重构从想法、PRD、评审、UI、原型到标注的产品交付链路。</p>
+            <ul><li>产品 PRD Skill</li><li>需求评审 Skill</li><li>UI、原型与自动标注 Skill</li></ul>
+            <footer>AI AMPLIFIES DELIVERY</footer>
+          </article>
+        </div>
+      </section>
+
+      <section class="portrait-chapter portrait-value" id="portrait-05" data-portrait-chapter="05" data-portrait-title="合作价值" aria-labelledby="portrait-05-title">
+        <header class="portrait-section-heading">
+          <p class="portrait-chapter-no">CHAPTER 05 / VALUE</p>
+          <h2 id="portrait-05-title">不是交付页面，<br>是推动结果发生。</h2>
+        </header>
+        <div class="portrait-statements">
+          <article><span>01</span><h3>系统化复杂业务</h3><p>把供应链现场、角色协同和系统规则整理成可执行的产品结构。</p></article>
+          <article><span>02</span><h3>用数据验证改变</h3><p>以效率、时效、准确率与业务价值检验产品是否真正有效。</p></article>
+          <article><span>03</span><h3>持续扩大交付能力</h3><p>从增长到履约，从 SaaS 到 AI，把方法沉淀为可复用的系统。</p></article>
+        </div>
+      </section>
+
+      <section class="portrait-chapter portrait-finale" id="portrait-06" data-portrait-chapter="06" data-portrait-title="持续进化" aria-labelledby="portrait-06-title">
+        <div class="portrait-finale__media">
+          <img class="portrait-photo" src="assets/images/dong-jianming-portrait.jpg" alt="董剑铭身穿深绿色西装、佩戴眼镜并微笑的全身肖像">
+        </div>
+        <div class="portrait-finale__shade" aria-hidden="true"></div>
+        <div class="portrait-finale__copy">
+          <p class="portrait-chapter-no">CHAPTER 06 / OPEN ENDING</p>
+          <h2 id="portrait-06-title">系统持续进化，<br><em>下一题见。</em></h2>
+          <p>逻辑驱动 · 数据支撑 · 结果导向 · 持续学习</p>
+          <div class="portrait-finale__actions">
+            <button type="button" data-portrait-target="portrait-00">回到开场</button>
+            <button type="button" data-style-link="quantum">切换量子界面</button>
+          </div>
+        </div>
+        <p class="portrait-finale__signature">DONG JIANMING <span>初九</span></p>
+      </section>
+    </main>
+
+    <nav class="portrait-rail" aria-label="人物叙事章节">
+      <a href="#portrait-00" data-portrait-nav="portrait-00" aria-label="开场" aria-current="page"><span>00</span></a>
+      <a href="#portrait-01" data-portrait-nav="portrait-01" aria-label="人物档案"><span>01</span></a>
+      <a href="#portrait-02" data-portrait-nav="portrait-02" aria-label="职业轨迹"><span>02</span></a>
+      <a href="#portrait-03" data-portrait-nav="portrait-03" aria-label="方法系统"><span>03</span></a>
+      <a href="#portrait-04" data-portrait-nav="portrait-04" aria-label="项目档案"><span>04</span></a>
+      <a href="#portrait-05" data-portrait-nav="portrait-05" aria-label="合作价值"><span>05</span></a>
+      <a href="#portrait-06" data-portrait-nav="portrait-06" aria-label="持续进化"><span>06</span></a>
+      <i aria-hidden="true"><b data-portrait-progress></b></i>
+    </nav>
+  </div>
+
   <noscript>
-    <div class="noscript-note">当前浏览器未启用 JavaScript。你仍可向下滚动阅读全部 11 个章节。</div>
+    <div class="noscript-note">当前浏览器未启用 JavaScript。你仍可向下滚动阅读网站内容。</div>
   </noscript>
 
   <script src="assets/quantum-runtime.js"></script>
   <script src="assets/quantum-canvas.js"></script>
+  <script src="assets/portrait-runtime.js"></script>
+  <script src="assets/style-switcher.js"></script>
 </body>
 </html>

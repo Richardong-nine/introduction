@@ -33,7 +33,8 @@
   let lastPulseTime = 0;
   let pulseDelay = 1700;
   let activeSceneIndex = 0;
-  let visible = !document.hidden;
+  let runtimeActive = document.documentElement.dataset.experience === "quantum";
+  let visible = !document.hidden && runtimeActive;
   let resizeTimer = 0;
   let reduced = document.documentElement.classList.contains("quantum-ready")
     ? document.body.dataset.motion === "reduced"
@@ -281,7 +282,7 @@
   window.addEventListener("quantum:motionchange", (event) => applyMotionMode(event.detail?.mode));
 
   window.addEventListener("pointermove", (event) => {
-    if (coarsePointer.matches || reduced) return;
+    if (!runtimeActive || coarsePointer.matches || reduced) return;
     pointer.targetX = event.clientX / Math.max(1, width) - 0.5;
     pointer.targetY = event.clientY / Math.max(1, height) - 0.5;
   }, { passive: true });
@@ -292,7 +293,7 @@
   });
 
   document.addEventListener("visibilitychange", () => {
-    visible = !document.hidden;
+    visible = !document.hidden && runtimeActive;
     if (!visible) {
       window.cancelAnimationFrame(frameId);
       frameId = 0;
@@ -310,6 +311,21 @@
   reducedMotionQuery.addEventListener?.("change", (event) => {
     if (!hasStoredMotionPreference()) applyMotionMode(event.matches ? "reduced" : "full");
   });
+
+  function setActive(nextActive) {
+    runtimeActive = Boolean(nextActive);
+    visible = !document.hidden && runtimeActive;
+    if (!visible) {
+      window.cancelAnimationFrame(frameId);
+      frameId = 0;
+      context.clearRect(0, 0, width, height);
+      return;
+    }
+    resizeCanvas();
+    start();
+  }
+
+  window.QuantumCanvas = { setActive };
 
   const activeScene = document.querySelector(".scene.is-active");
   if (activeScene) activeSceneIndex = Math.max(0, Number(activeScene.dataset.index) - 1 || 0);

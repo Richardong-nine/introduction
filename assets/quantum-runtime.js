@@ -25,6 +25,7 @@
   if (!scenes.length || !chapterLinks.length) return;
 
   let activeIndex = 0;
+  let runtimeActive = root.dataset.experience === "quantum";
   let wheelDelta = 0;
   let wheelResetTimer = 0;
   let navigationLockedUntil = 0;
@@ -122,8 +123,8 @@
     if (chapterIndex) chapterIndex.textContent = sceneNumber;
     if (chapterTitle) chapterTitle.textContent = title;
     if (progressFill) progressFill.style.width = `${((activeIndex + 1) / scenes.length) * 100}%`;
-    document.title = `${sceneNumber} · ${title} | ${baseTitle}`;
-    if (updateUrl) updateHash(scene.id);
+    if (runtimeActive) document.title = `${sceneNumber} · ${title} | ${baseTitle}`;
+    if (runtimeActive && updateUrl) updateHash(scene.id);
     dispatchSceneChange(scene, activeIndex, previousIndex);
     return true;
   }
@@ -145,6 +146,7 @@
   }
 
   function onWheel(event) {
+    if (!runtimeActive) return;
     if (isNavigationBlocked() || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
     if (activeSceneCanScroll(event.deltaY)) return;
 
@@ -170,6 +172,7 @@
   }
 
   function onKeyDown(event) {
+    if (!runtimeActive) return;
     if (isNavigationBlocked() || isEditableTarget(event.target)) return;
 
     let nextIndex = null;
@@ -189,6 +192,7 @@
   }
 
   function onTouchStart(event) {
+    if (!runtimeActive) return;
     if (isNavigationBlocked() || event.touches.length !== 1) return;
     const target = event.target;
     if (target instanceof Element && target.closest("button, a, dialog, .chapter-rail, .method-console")) return;
@@ -197,6 +201,10 @@
   }
 
   function onTouchEnd(event) {
+    if (!runtimeActive) {
+      touchStart = null;
+      return;
+    }
     if (!touchStart || event.changedTouches.length !== 1) {
       touchStart = null;
       return;
@@ -364,6 +372,7 @@
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("hashchange", () => {
+      if (!runtimeActive) return;
       const index = sceneIndexFromHash();
       if (index !== null) setActiveScene(index, { updateUrl: false });
     });
@@ -374,10 +383,26 @@
 
     const initialIndex = sceneIndexFromHash() ?? 0;
     activeIndex = initialIndex;
-    setActiveScene(initialIndex, { updateUrl: true, force: true });
+    setActiveScene(initialIndex, { updateUrl: runtimeActive, force: true });
     updateFullscreenControl();
     root.classList.add("quantum-ready");
   }
+
+  function setRuntimeActive(nextActive) {
+    runtimeActive = Boolean(nextActive);
+    wheelDelta = 0;
+    touchStart = null;
+    if (!runtimeActive) {
+      if (dialog?.open) closeDetail();
+      return;
+    }
+    setActiveScene(activeIndex, { updateUrl: false, force: true });
+  }
+
+  window.QuantumExperience = {
+    setActive: setRuntimeActive,
+    getActiveScene: () => scenes[activeIndex]?.id || "scene-01"
+  };
 
   try {
     initialize();
