@@ -192,8 +192,10 @@ def main() -> int:
     require(all(image.get("alt") for image in parser.portrait_images), "portrait images need descriptive alt text")
     require((ROOT / "assets/images/dong-jianming-portrait.jpg").is_file(), "portrait asset is missing")
 
+    stylesheet_paths = {href.split("?", 1)[0] for href in parser.stylesheets}
     for stylesheet in ("assets/quantum.css", "assets/portrait.css", "assets/terrain.css"):
-        require(stylesheet in parser.stylesheets, f"stylesheet is missing: {stylesheet}")
+        require(stylesheet in stylesheet_paths, f"stylesheet is missing: {stylesheet}")
+    script_paths = {src.split("?", 1)[0] for src in parser.scripts}
     for script in (
         "assets/quantum-runtime.js",
         "assets/quantum-canvas.js",
@@ -201,8 +203,8 @@ def main() -> int:
         "assets/terrain-runtime.js",
         "assets/style-switcher.js",
     ):
-        require(script in parser.scripts, f"runtime is missing: {script}")
-    require("html-ppt/assets/runtime.js" not in parser.scripts, "legacy html-ppt runtime is still loaded")
+        require(script in script_paths, f"runtime is missing: {script}")
+    require("html-ppt/assets/runtime.js" not in script_paths, "legacy html-ppt runtime is still loaded")
 
     for required_text in (
         "8 年产品经验",

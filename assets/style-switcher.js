@@ -13,7 +13,12 @@
   const themeColor = document.getElementById("theme-color");
   const themes = { portrait: "#0a0907", quantum: "#050810", terrain: "#a89474" };
 
-  if (experienceRoots.size !== 3 || controls.length !== 3) return;
+  const controlsByStyle = new Map(controls.map((control) => [control.dataset.styleChoice, control]));
+  const isComplete = Array.from(validStyles).every(
+    (style) => experienceRoots.has(style) && controlsByStyle.has(style)
+  );
+
+  if (!isComplete) return;
 
   function readStyle() {
     try {

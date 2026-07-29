@@ -47,6 +47,8 @@ html[data-experience="terrain"] [data-experience-root]:not([data-experience-root
   background: transparent;
   color: #928c80;
   cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
   font-family: var(--portrait-mono);
   font-size: 0.62rem;
   font-weight: 500;
