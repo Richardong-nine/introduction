@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static structure checks for the three-style portfolio."""
+"""Static structure checks for the four-style portfolio."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ class PortfolioParser(HTMLParser):
         self.scenes: list[dict[str, str]] = []
         self.portrait_chapters: list[dict[str, str]] = []
         self.terrain_chapters: list[dict[str, str]] = []
+        self.playground_chapters: list[dict[str, str]] = []
         self.stylesheets: list[str] = []
         self.scripts: list[str] = []
         self.chapter_targets: list[str] = []
@@ -30,6 +31,7 @@ class PortfolioParser(HTMLParser):
         self.has_main_content = False
         self.has_portrait_content = False
         self.has_terrain_content = False
+        self.has_playground_content = False
         self.canvas_is_hidden_from_accessibility = False
         self._ignored_depth = 0
 
@@ -72,6 +74,16 @@ class PortfolioParser(HTMLParser):
                 }
             )
 
+        if tag == "section" and "playground-panel" in classes:
+            self.playground_chapters.append(
+                {
+                    "id": data.get("id", ""),
+                    "chapter": data.get("data-playground-chapter", ""),
+                    "title": data.get("data-playground-title", ""),
+                    "labelledby": data.get("aria-labelledby", ""),
+                }
+            )
+
         if data.get("data-experience-root"):
             self.experience_roots[data["data-experience-root"]] = data
 
@@ -98,6 +110,9 @@ class PortfolioParser(HTMLParser):
 
         if data.get("id") == "terrain-content":
             self.has_terrain_content = True
+
+        if data.get("id") == "playground-content":
+            self.has_playground_content = True
 
         if data.get("data-action") == "toggle-motion":
             self.has_motion_control = bool(data.get("aria-label") or data.get("title"))
@@ -153,11 +168,11 @@ def main() -> int:
         "every scene must reference its title with aria-labelledby",
     )
 
-    require(set(parser.experience_roots) == {"quantum", "portrait", "terrain"}, "all three experience roots are required")
-    require(len(parser.style_controls) == 3, "exactly three style controls are required")
+    require(set(parser.experience_roots) == {"quantum", "portrait", "terrain", "playground"}, "all four experience roots are required")
+    require(len(parser.style_controls) == 4, "exactly four style controls are required")
     require(
-        {control["data-style-choice"] for control in parser.style_controls} == {"quantum", "portrait", "terrain"},
-        "style controls must target quantum, portrait, and terrain",
+        {control["data-style-choice"] for control in parser.style_controls} == {"quantum", "portrait", "terrain", "playground"},
+        "style controls must target quantum, portrait, terrain, and playground",
     )
     require(all(control.get("aria-pressed") for control in parser.style_controls), "style controls need aria-pressed")
 
@@ -184,6 +199,18 @@ def main() -> int:
         "every terrain chapter must reference its title",
     )
 
+    expected_playground_ids = [f"playground-{index:02d}" for index in range(7)]
+    require(len(parser.playground_chapters) == 7, f"expected 7 playground chapters, found {len(parser.playground_chapters)}")
+    require(
+        [chapter["id"] for chapter in parser.playground_chapters] == expected_playground_ids,
+        "playground chapter IDs are invalid",
+    )
+    require(all(chapter["title"] for chapter in parser.playground_chapters), "every playground chapter needs a title")
+    require(
+        all(chapter["labelledby"] == f"{chapter['id']}-title" for chapter in parser.playground_chapters),
+        "every playground chapter must reference its title",
+    )
+
     require(len(parser.portrait_images) >= 1, "portrait experience needs the supplied portrait")
     require(
         all(image.get("src") == "assets/images/dong-jianming-portrait.jpg" for image in parser.portrait_images),
@@ -193,7 +220,7 @@ def main() -> int:
     require((ROOT / "assets/images/dong-jianming-portrait.jpg").is_file(), "portrait asset is missing")
 
     stylesheet_paths = {href.split("?", 1)[0] for href in parser.stylesheets}
-    for stylesheet in ("assets/quantum.css", "assets/portrait.css", "assets/terrain.css"):
+    for stylesheet in ("assets/quantum.css", "assets/portrait.css", "assets/terrain.css", "assets/playground.css"):
         require(stylesheet in stylesheet_paths, f"stylesheet is missing: {stylesheet}")
     script_paths = {src.split("?", 1)[0] for src in parser.scripts}
     for script in (
@@ -201,6 +228,7 @@ def main() -> int:
         "assets/quantum-canvas.js",
         "assets/portrait-runtime.js",
         "assets/terrain-runtime.js",
+        "assets/playground-runtime.js",
         "assets/style-switcher.js",
     ):
         require(script in script_paths, f"runtime is missing: {script}")
@@ -226,6 +254,7 @@ def main() -> int:
     require(parser.has_main_content, "quantum main content landmark is missing")
     require(parser.has_portrait_content, "portrait main content landmark is missing")
     require(parser.has_terrain_content, "terrain main content landmark is missing")
+    require(parser.has_playground_content, "playground main content landmark is missing")
     require(parser.has_motion_control, "labelled motion control is missing")
     require(parser.has_fullscreen_control, "labelled fullscreen control is missing")
     require(parser.canvas_is_hidden_from_accessibility, "decorative canvas must be aria-hidden")
@@ -234,8 +263,8 @@ def main() -> int:
     print(
         "Portfolio verification passed: "
         f"{len(parser.scenes)} quantum scenes, {len(parser.portrait_chapters)} portrait chapters, "
-        f"{len(parser.terrain_chapters)} terrain chapters, {len(parser.stylesheets)} stylesheets, "
-        f"{len(parser.scripts)} scripts."
+        f"{len(parser.terrain_chapters)} terrain chapters, {len(parser.playground_chapters)} playground chapters, "
+        f"{len(parser.stylesheets)} stylesheets, {len(parser.scripts)} scripts."
     )
     return 0
 

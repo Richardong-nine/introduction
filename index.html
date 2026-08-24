@@ -11,15 +11,16 @@
     document.documentElement.classList.add('js');
     try {
       const savedStyle = localStorage.getItem('djm-portfolio-style');
-      document.documentElement.dataset.experience = ['portrait', 'quantum', 'terrain'].includes(savedStyle) ? savedStyle : 'portrait';
+      document.documentElement.dataset.experience = ['portrait', 'quantum', 'terrain', 'playground'].includes(savedStyle) ? savedStyle : 'portrait';
     } catch (_) {
       document.documentElement.dataset.experience = 'portrait';
     }
   </script>
   <link rel="stylesheet" href="html-ppt/assets/fonts.css">
   <link rel="stylesheet" href="assets/quantum.css?v=20260729-switchfix1">
-  <link rel="stylesheet" href="assets/portrait.css?v=20260729-switchfix1">
+  <link rel="stylesheet" href="assets/portrait.css?v=20260824-playground1">
   <link rel="stylesheet" href="assets/terrain.css?v=20260729-switchfix1">
+  <link rel="stylesheet" href="assets/playground.css?v=20260824-playground1">
 </head>
 <body data-motion="full">
   <a class="skip-link" id="skip-link" href="#portrait-00">跳到主要内容</a>
@@ -34,6 +35,9 @@
     </button>
     <button type="button" data-style-choice="terrain" aria-pressed="false">
       <span>03</span> 大地档案
+    </button>
+    <button type="button" data-style-choice="playground" aria-pressed="false">
+      <span>04</span> 玩趣导航
     </button>
   </div>
 
@@ -205,7 +209,7 @@
             <button type="button" role="tab" id="method-tab-01" aria-controls="method-panel-01" aria-selected="true" tabindex="0" data-method="0"><span>01</span>水位-流速</button>
             <button type="button" role="tab" id="method-tab-02" aria-controls="method-panel-02" aria-selected="false" tabindex="-1" data-method="1"><span>02</span>乐高积木</button>
             <button type="button" role="tab" id="method-tab-03" aria-controls="method-panel-03" aria-selected="false" tabindex="-1" data-method="2"><span>03</span>帕累托路径</button>
-            <button type="button" role="tab" id="method-tab-04" aria-controls="method-panel-04" aria-selected="false" tabindex="-1" data-method="3"><span>04</span>平行账本</button>
+            <button type="button" role="tab" id="method-tab-04" aria-controls="method-panel-04" aria-selected="false" tabindex="-1" data-method="3"><span>04</span>第一性原理</button>
           </div>
 
           <div class="method-panels">
@@ -225,9 +229,9 @@
               <code>关键异常优先于理想主流程</code>
             </article>
             <article class="method-panel" role="tabpanel" id="method-panel-04" aria-labelledby="method-tab-04" data-method-panel="3" hidden>
-              <p class="method-panel__type">DUAL TIMELINE</p><h3>「平行账本」设计</h3>
-              <p>用物理时间与单据完成时间双时序记录库存变更，解决差异归因并支撑精准财务对账。</p>
-              <code>物理时间 + 单据完成时间 = 可解释库存</code>
+              <p class="method-panel__type">FIRST PRINCIPLES</p><h3>「第一性原理」设计</h3>
+              <p>从业务目标与约束出发，先还原问题本质，再设计最小可行解，避免被既有流程牵着走。</p>
+              <code>目标 → 约束 → 本质 → 最小解</code>
             </article>
           </div>
         </div>
@@ -473,16 +477,23 @@
 
     <main id="portrait-content" class="portrait-main">
       <section class="portrait-chapter portrait-hero is-visible" id="portrait-00" data-portrait-chapter="00" data-portrait-title="开场" aria-labelledby="portrait-00-title">
-        <div class="portrait-hero__media" data-portrait-parallax="0.32">
-          <img class="portrait-photo" src="assets/images/dong-jianming-portrait.jpg" alt="董剑铭身穿深绿色西装、佩戴眼镜并微笑的肖像">
-          <span class="portrait-hero__frame" aria-hidden="true"></span>
+        <div class="portrait-hero__grid" aria-hidden="true"></div>
+        <div class="portrait-hero__system-mark" aria-hidden="true">
+          <span class="portrait-hero__system-number">08</span>
+          <span class="portrait-hero__system-label">YEARS IN THE FIELD</span>
+          <i></i>
+          <b>FIELD → SYSTEM → RESULT</b>
         </div>
-        <div class="portrait-hero__wash" aria-hidden="true"></div>
         <div class="portrait-hero__copy" data-portrait-parallax="0.12">
-          <p class="portrait-kicker"><span>PERSONAL ARCHIVE</span><span>PRODUCT MANAGER</span></p>
+          <p class="portrait-kicker"><span>PERSONAL ARCHIVE / 001</span><span>PRODUCT MANAGER</span></p>
           <h1 id="portrait-00-title"><span>董</span><span>剑铭</span></h1>
           <p class="portrait-alias">CHU JIU / 初九</p>
           <p class="portrait-hero__statement">把复杂业务，<br>变成可运行的产品系统。</p>
+          <p class="portrait-hero__subline">从增长现场走进履约深处，<br>持续追问问题的第一性原理。</p>
+        </div>
+        <div class="portrait-hero__archive-note">
+          <span>ARCHIVE 001 / ORIGIN</span>
+          <p>产品不是把功能堆在一起，<br>而是让每一次判断都能抵达结果。</p>
         </div>
         <dl class="portrait-hero__facts">
           <div><dt>EXPERIENCE</dt><dd>8 年产品经验</dd></div>
@@ -541,7 +552,7 @@
           <article><span>01 / FLOW</span><h3>水位-流速</h3><p>用入库波动、库存深度与出库波动理解仓库整体效率。</p><code>效率 = f（波动，深度，节奏）</code></article>
           <article><span>02 / MODULAR</span><h3>乐高积木</h3><p>将物理动作数据化、决策逻辑规则化，形成可组合模块。</p><code>ACTION → DATA → RULE</code></article>
           <article><span>03 / PRIORITY</span><h3>帕累托路径</h3><p>用关键少数抓住主要矛盾，优先处理最高价值路径。</p><code>20% INPUT → 80% IMPACT</code></article>
-          <article><span>04 / LEDGER</span><h3>平行账本</h3><p>同时校验业务动作与系统记录，让异常可以被追溯。</p><code>PHYSICAL ≈ DIGITAL</code></article>
+          <article><span>04 / FIRST PRINCIPLES</span><h3>第一性原理</h3><p>从业务目标与约束出发，先还原问题本质，再设计最小可行解。</p><code>WHY → CONSTRAINT → ESSENCE</code></article>
         </div>
       </section>
 
@@ -780,6 +791,158 @@
   </div>
 
 
+  <div id="playground-experience" class="playground-experience" data-experience-root="playground" hidden>
+    <div class="playground-noise" aria-hidden="true"></div>
+    <div class="playground-cursor" aria-hidden="true"><span>GO</span></div>
+
+    <header class="playground-header" aria-label="玩趣导航主题导航">
+      <a href="#playground-00" data-playground-target="playground-00" aria-label="返回玩趣导航首页">
+        <span>DJM</span><b>PLAY / SYSTEM</b>
+      </a>
+      <div class="playground-header__status" aria-live="polite">
+        <span data-playground-index>00</span>
+        <i aria-hidden="true"></i>
+        <span data-playground-title-label>出发</span>
+      </div>
+      <p>HANGZHOU · 2017—NOW</p>
+    </header>
+
+    <main id="playground-content" class="playground-main">
+      <section class="playground-panel playground-hero is-visible" id="playground-00" data-playground-chapter="00" data-playground-title="出发" aria-labelledby="playground-00-title">
+        <div class="playground-hero__meta" data-playground-reveal>
+          <span>PRODUCT MANAGER / DONG JIANMING</span>
+          <span>MOVE WITH PURPOSE</span>
+        </div>
+        <h1 id="playground-00-title" data-playground-reveal><span>把复杂</span><em>玩明白</em></h1>
+        <div class="playground-hero__character" aria-hidden="true">
+          <span class="playground-spark playground-spark--one">✦</span>
+          <span class="playground-spark playground-spark--two">●</span>
+          <svg viewBox="0 0 520 520" role="presentation">
+            <path class="playground-orbit" d="M69 291c-17-110 63-216 175-237 120-23 234 47 264 158 29 111-34 232-143 272C239 530 91 431 69 291Z"/>
+            <path class="playground-face" d="M139 254c18-78 87-136 169-133 84 3 150 67 159 147 10 89-53 170-143 181-96 12-184-61-190-158-1-14 1-25 5-37Z"/>
+            <circle cx="249" cy="258" r="15"/>
+            <circle cx="359" cy="245" r="15"/>
+            <path class="playground-smile" d="M240 335c38 31 91 27 127-10"/>
+            <path class="playground-arrow" d="m97 145 43-13-10 44"/>
+          </svg>
+          <span class="playground-character__badge">8 YEARS<br>IN PRODUCT</span>
+        </div>
+        <div class="playground-hero__intro" data-playground-reveal>
+          <p>把现场、流程、数据和判断装进一套真正能跑起来的产品系统。</p>
+          <a href="#playground-01" data-playground-target="playground-01">开始导航 <span>↘</span></a>
+        </div>
+        <div class="playground-marquee" aria-label="核心领域">
+          <div>WMS ✦ SCM ✦ SAAS ✦ AI ✦ 供应链全链路 ✦ WMS ✦ SCM ✦ SAAS ✦ AI ✦ 供应链全链路 ✦</div>
+        </div>
+      </section>
+
+      <section class="playground-panel playground-tools" id="playground-01" data-playground-chapter="01" data-playground-title="工具箱" aria-labelledby="playground-01-title">
+        <header class="playground-section-head" data-playground-reveal>
+          <span>01 / WHAT I USE</span>
+          <h2 id="playground-01-title">能力不是清单，<br>是随手可用的<em>工具箱。</em></h2>
+        </header>
+        <div class="playground-toolbox">
+          <button class="playground-tool is-active" type="button" data-playground-tool="把仓库现场拆成可观察、可配置、可持续优化的作业系统。">
+            <span class="playground-tool__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            <b>WMS</b><small>WAREHOUSE SYSTEM</small>
+          </button>
+          <button class="playground-tool playground-tool--lilac" type="button" data-playground-tool="连接订单、库存、采购与履约，让供应链动作在同一张地图上协同。">
+            <span class="playground-tool__icon playground-tool__icon--chain" aria-hidden="true"><i></i><i></i></span>
+            <b>SCM</b><small>SUPPLY CHAIN</small>
+          </button>
+          <button class="playground-tool playground-tool--lime" type="button" data-playground-tool="围绕多角色、多租户和标准化能力，搭建可扩展的海外仓 SaaS。">
+            <span class="playground-tool__icon playground-tool__icon--blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <b>SAAS</b><small>PRODUCT PLATFORM</small>
+          </button>
+          <button class="playground-tool playground-tool--pink" type="button" data-playground-tool="用 AI 缩短从想法、PRD、评审到原型和交付的距离。">
+            <span class="playground-tool__icon playground-tool__icon--spark" aria-hidden="true">✦</span>
+            <b>AI</b><small>DELIVERY ENGINE</small>
+          </button>
+        </div>
+        <p class="playground-toolbox__caption" data-playground-tool-caption data-playground-reveal>把仓库现场拆成可观察、可配置、可持续优化的作业系统。</p>
+      </section>
+
+      <section class="playground-panel playground-route" id="playground-02" data-playground-chapter="02" data-playground-title="路线" aria-labelledby="playground-02-title">
+        <header class="playground-section-head playground-section-head--inverse" data-playground-reveal>
+          <span>02 / THE ROUTE</span>
+          <h2 id="playground-02-title">经历不是直线，<br>是一路收集的<em>坐标。</em></h2>
+        </header>
+        <ol class="playground-route__list">
+          <li data-playground-reveal><time>2017—2020</time><span>01</span><h3>早稻科技</h3><p>支付宝小程序核心负责人</p><small>增长 · 数据 · 用户体验</small></li>
+          <li data-playground-reveal><time>2021—2022</time><span>02</span><h3>促聚科技</h3><p>WMS / SCM 产品负责人</p><small>CJdropshipping · 美国市场</small></li>
+          <li data-playground-reveal><time>2022—2024</time><span>03</span><h3>直行便</h3><p>WMS & TMS 产品经理</p><small>日本市场 · 仓储效能</small></li>
+          <li data-playground-reveal><time>2024—NOW</time><span>04</span><h3>端点科技</h3><p>ShipperGrid 产品线</p><small>海外仓 SaaS · AI 产品实践</small></li>
+        </ol>
+      </section>
+
+      <section class="playground-panel playground-projects" id="playground-03" data-playground-chapter="03" data-playground-title="项目频道" aria-labelledby="playground-03-title">
+        <header class="playground-section-head" data-playground-reveal>
+          <span>03 / PROJECT CHANNEL</span>
+          <h2 id="playground-03-title">每个项目，<br>都是一段<em>正在播放的故事。</em></h2>
+        </header>
+        <div class="playground-projects__controls" data-playground-reveal>
+          <button type="button" data-playground-prev aria-label="上一个项目">←</button>
+          <span>DRAG / CLICK</span>
+          <button type="button" data-playground-next aria-label="下一个项目">→</button>
+        </div>
+        <div class="playground-project-track" data-playground-track>
+          <article class="playground-project playground-project--orange"><header><span>01 / NOW</span><b>OMS · OMP · WMS</b></header><h3>ShipperGrid</h3><p>围绕客户、运营与仓库三类角色，构建海外仓 SaaS 产品体系。</p><footer><span>PRODUCT LINE</span><i>↗</i></footer></article>
+          <article class="playground-project playground-project--cyan"><header><span>02 / 2022—24</span><b>JAPAN</b></header><h3>直行便 WMS</h3><p>深入仓储现场与 SOP，通过系统优化推动仓内作业效率提升 400%。</p><footer><span>EFFICIENCY</span><i>↗</i></footer></article>
+          <article class="playground-project playground-project--lilac"><header><span>03 / 2021—22</span><b>USA</b></header><h3>CJdropshipping</h3><p>支撑日订单量 2W+，24 小时出库达标率达到 99%+。</p><footer><span>FULFILLMENT</span><i>↗</i></footer></article>
+          <article class="playground-project playground-project--lime"><header><span>04 / 2017—20</span><b>ALIPAY</b></header><h3>机蜜增长体系</h3><p>围绕收藏、留存与转化建立增长体系，累计收藏人数 184 万。</p><footer><span>GROWTH</span><i>↗</i></footer></article>
+          <article class="playground-project playground-project--pink"><header><span>05 / CONTINUOUS</span><b>AI</b></header><h3>AI 产品实践</h3><p>重构想法、PRD、评审、UI、原型到自动标注的交付链路。</p><footer><span>DELIVERY</span><i>↗</i></footer></article>
+        </div>
+      </section>
+
+      <section class="playground-panel playground-results" id="playground-04" data-playground-chapter="04" data-playground-title="结果跳板" aria-labelledby="playground-04-title">
+        <header class="playground-section-head playground-section-head--inverse" data-playground-reveal>
+          <span>04 / REAL RESULTS</span>
+          <h2 id="playground-04-title">结果不是终点，<br>是下一次起跳的<em>弹簧。</em></h2>
+        </header>
+        <div class="playground-results__stage">
+          <article class="playground-result playground-result--one" data-playground-reveal><span>EFFICIENCY</span><strong>400%</strong><p>仓储作业效率提升</p></article>
+          <article class="playground-result playground-result--two" data-playground-reveal><span>FULFILLMENT</span><strong>99%+</strong><p>24 小时出库达标率</p></article>
+          <article class="playground-result playground-result--three" data-playground-reveal><span>GROWTH</span><strong>184 万</strong><p>支付宝小程序累计收藏</p></article>
+          <div class="playground-results__spring" aria-hidden="true">↯↯↯↯↯</div>
+        </div>
+      </section>
+
+      <section class="playground-panel playground-methods" id="playground-05" data-playground-chapter="05" data-playground-title="玩法说明" aria-labelledby="playground-05-title">
+        <header class="playground-section-head" data-playground-reveal>
+          <span>05 / HOW I PLAY</span>
+          <h2 id="playground-05-title">认真做产品，<br>也要保留一点<em>游戏感。</em></h2>
+        </header>
+        <div class="playground-methods__grid">
+          <article data-playground-reveal><span>01</span><h3>水位-流速</h3><p>同时观察波动、深度与节奏，理解仓库整体效率。</p><b>FLOW</b></article>
+          <article data-playground-reveal><span>02</span><h3>乐高积木</h3><p>把动作数据化、判断规则化，再组合为可复用模块。</p><b>MODULAR</b></article>
+          <article data-playground-reveal><span>03</span><h3>帕累托路径</h3><p>抓住关键少数，优先解决最具业务价值的问题。</p><b>PRIORITY</b></article>
+          <article data-playground-reveal><span>04</span><h3>第一性原理</h3><p>从目标与约束出发，还原本质，再设计最小可行解。</p><b>WHY FIRST</b></article>
+        </div>
+      </section>
+
+      <section class="playground-panel playground-finale" id="playground-06" data-playground-chapter="06" data-playground-title="继续出发" aria-labelledby="playground-06-title">
+        <div class="playground-finale__stamp" aria-hidden="true"><span>KEEP</span><b>GOING</b></div>
+        <p class="playground-finale__eyebrow" data-playground-reveal>06 / NEXT STOP · UNKNOWN BUT EXCITING</p>
+        <h2 id="playground-06-title" data-playground-reveal><span>继续</span><em>向前</em></h2>
+        <div class="playground-finale__copy" data-playground-reveal>
+          <p>逻辑驱动 · 数据支撑 · 结果导向 · 持续学习</p>
+          <div><button type="button" data-playground-target="playground-00">再玩一次</button><button type="button" data-style-link="portrait">人物叙事</button><button type="button" data-style-link="quantum">量子界面</button><button type="button" data-style-link="terrain">大地档案</button></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="playground-rail" aria-label="玩趣导航章节">
+      <a href="#playground-00" data-playground-nav="playground-00" aria-label="出发" aria-current="page">00</a>
+      <a href="#playground-01" data-playground-nav="playground-01" aria-label="工具箱">01</a>
+      <a href="#playground-02" data-playground-nav="playground-02" aria-label="路线">02</a>
+      <a href="#playground-03" data-playground-nav="playground-03" aria-label="项目频道">03</a>
+      <a href="#playground-04" data-playground-nav="playground-04" aria-label="结果跳板">04</a>
+      <a href="#playground-05" data-playground-nav="playground-05" aria-label="玩法说明">05</a>
+      <a href="#playground-06" data-playground-nav="playground-06" aria-label="继续出发">06</a>
+    </nav>
+    <div class="playground-progress" aria-hidden="true"><span data-playground-progress></span></div>
+  </div>
+
   <noscript>
     <div class="noscript-note">当前浏览器未启用 JavaScript。你仍可向下滚动阅读网站内容。</div>
   </noscript>
@@ -788,6 +951,7 @@
   <script src="assets/quantum-canvas.js?v=20260729-switchfix1"></script>
   <script src="assets/portrait-runtime.js?v=20260729-switchfix1"></script>
   <script src="assets/terrain-runtime.js?v=20260729-switchfix1"></script>
-  <script src="assets/style-switcher.js?v=20260729-switchfix1"></script>
+  <script src="assets/playground-runtime.js?v=20260824-playground1"></script>
+  <script src="assets/style-switcher.js?v=20260824-playground1"></script>
 </body>
 </html>
