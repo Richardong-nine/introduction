@@ -1,0 +1,2 @@
+# Preserve the shader strings in the generated Three.js bundle.
+christmas-tree/assets/tree.js linguist-generated=true whitespace=-blank-at-eol

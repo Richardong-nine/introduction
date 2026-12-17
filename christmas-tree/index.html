@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060714">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='27' font-size='27'%3E🎄%3C/text%3E%3C/svg%3E">
+  <title>3D 圣诞树相册 · 董剑铭（初九）</title>
+  <meta name="description" content="在星空中旋转、聚合与散开一棵粒子圣诞树。选择本地照片，制作自己的圣诞树相册。">
+  <link rel="stylesheet" href="./assets/tree.css?v=a75358d9d2">
+  <style>
+    html, body, #root { width: 100%; height: 100%; min-height: 0; overflow: hidden; background: #060714; }
+    #root > div:first-child { height: 100% !important; }
+    .home {
+      position: fixed;
+      z-index: 110;
+      top: max(20px, env(safe-area-inset-top));
+      right: max(clamp(16px, 3vw, 40px), env(safe-area-inset-right));
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #fff0bf;
+      border: 1px solid #ffd70066;
+      border-radius: 8px;
+      background: #060714aa;
+    }
+    .home:hover, .home:focus-visible { color: #ffd700; border-color: currentColor; }
+    .message { display: grid; height: 100%; place-items: center; text-align: center; color: #fff0bf; margin: 0 24px; }
+    .tree-controls { bottom: max(20px, env(safe-area-inset-bottom)); }
+    @media (max-width: 850px) {
+      .photo-folder { top: calc(max(20px, env(safe-area-inset-top)) + 52px); }
+      .tree-controls + div { left: 16px !important; transform: none !important; max-width: calc(100% - 150px); overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <a class="home" href="/">← 个人主页</a>
+  <div id="root"><p class="message" role="status">正在点亮圣诞树…</p></div>
+  <script type="module">
+    const message = document.querySelector('.message');
+    if (!document.createElement('canvas').getContext('webgl2')) {
+      message.textContent = '当前浏览器无法启动 WebGL 2。请开启硬件加速，或换用支持 WebGL 2 的浏览器。';
+    } else {
+      import('./assets/tree.js?v=ddc2a86b9a').catch(() => {
+        message.textContent = '圣诞树加载失败，请刷新页面重试。';
+      });
+    }
+  </script>
+  <noscript><style>#root { display: none; }</style><p class="message">请启用 JavaScript 体验 3D 圣诞树。</p></noscript>
+</body>
+</html>

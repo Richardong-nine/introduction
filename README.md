@@ -18,6 +18,18 @@ http://127.0.0.1:4173/
 
 不要直接使用 `file://` 打开页面，以免浏览器对本地资源施加额外限制。
 
+## 3D 圣诞树相册
+
+通过首页左上角的圣诞树入口或 `/christmas-tree/` 访问。子页需要 WebGL 2。照片在浏览器中读取，启用手势时才联网加载模型并申请摄像头权限。
+
+静态资源已提交，部署无需 npm。更新时，从已安装依赖的 `christmas-tree-main` 源码目录运行以下命令（两个项目位于同一父目录）。
+
+```bash
+./node_modules/.bin/vite build --config ../Introduction/scripts/christmas-tree.config.mjs
+```
+
+发布配置禁用 `public` 复制并提供空相册。仅更新 `christmas-tree/assets/tree.js`、`tree.css` 和 `christmas-tree/index.html` 中对应的版本参数（文件 SHA-256 前 10 位）。请勿复制原相册、缓存或分享包。
+
 ## 操作方式
 
 ### 桌面端

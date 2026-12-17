@@ -26,6 +26,7 @@ class PortfolioParser(HTMLParser):
         self.portrait_images: list[dict[str, str]] = []
         self.text_parts: list[str] = []
         self.has_skip_link = False
+        self.has_tree_link = False
         self.has_motion_control = False
         self.has_fullscreen_control = False
         self.has_main_content = False
@@ -101,6 +102,9 @@ class PortfolioParser(HTMLParser):
 
         if tag == "a" and "skip-link" in classes:
             self.has_skip_link = bool(data.get("href"))
+
+        if tag == "a" and data.get("href") == "/christmas-tree/":
+            self.has_tree_link = True
 
         if data.get("id") == "main-content":
             self.has_main_content = True
@@ -251,6 +255,11 @@ def main() -> int:
         require(required_text in parser.text, f"required source fact is missing: {required_text}")
 
     require(parser.has_skip_link, "skip link is missing")
+    require(parser.has_tree_link, "Christmas tree link is missing")
+    tree = ROOT / "christmas-tree"
+    tree_page = (tree / "index.html").read_text(encoding="utf-8")
+    for asset in ("assets/tree.js", "assets/tree.css"):
+        require(asset in tree_page and (tree / asset).is_file(), f"missing tree asset: {asset}")
     require(parser.has_main_content, "quantum main content landmark is missing")
     require(parser.has_portrait_content, "portrait main content landmark is missing")
     require(parser.has_terrain_content, "terrain main content landmark is missing")
