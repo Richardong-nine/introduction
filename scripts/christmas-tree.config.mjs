@@ -19,10 +19,25 @@ export default {
     enforce: 'pre',
     transform(code, id) {
       if (id !== app) return
-      // Use the share version's opt-in camera behavior even over HTTPS.
-      const initial = 'useState(!standalone)'
-      if (!code.includes(initial)) this.error('Check the camera default before publishing this tree version.')
-      return code.replace(initial, 'useState(false)')
+      // Keep the original desktop project intact. Only the public build omits these controls.
+      const edits = [
+        [/import .* from "@mediapipe\/tasks-vision";/, ''],
+        [/const standalone = window\.location\.protocol === 'file:';/, ''],
+        [/\/\/ --- Gesture Controller ---[\s\S]*?(?=\/\/ --- App Entry ---)/, ''],
+        [/const demoActive = useRef\(true\);[\s\S]*?(?=const preview = )/, ''],
+        [/const \[debugMode, setDebugMode\] = useState\(false\);/, ''],
+        [/rotationSpeed=\{rotationSpeed\}/, 'rotationSpeed={0}'],
+        [/demoActive\.current = (true|false);/g, ''],
+        [/\{useGestures && <GestureController .*?\/>\}/, ''],
+        [/<button onClick=\{\(\) => useGestures[\s\S]*?Disperse[\s\S]*?<\/button>/, ''],
+        [/\{\/\* UI - AI Status \*\/\}[\s\S]*?<\/div>/, ''],
+      ]
+      for (const [pattern, replacement] of edits) {
+        const next = code.replace(pattern, replacement)
+        if (next === code) this.error(`Tree source changed. Check public controls: ${pattern}`)
+        code = next
+      }
+      return code
     },
   }],
   build: {
