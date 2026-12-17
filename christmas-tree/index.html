@@ -7,8 +7,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='27' font-size='27'%3E🎄%3C/text%3E%3C/svg%3E">
   <title>圣诞树</title>
   <meta name="description" content="在星空中旋转、聚合与散开一棵粒子圣诞树。选择本地照片，制作自己的圣诞树相册。">
-  <link rel="stylesheet" href="./assets/tree.css?v=a75358d9d2">
-  <link rel="stylesheet" href="./starlight.css?v=1">
+  <link rel="stylesheet" href="./assets/tree.css?v=d045b86c8e">
+  <link rel="stylesheet" href="./starlight.css?v=363ce38bae">
   <style>
     html, body, #root { width: 100%; height: 100%; min-height: 0; overflow: hidden; background: #060714; }
     #root > div:first-child { height: 100% !important; }
@@ -22,7 +22,7 @@
     if (!document.createElement('canvas').getContext('webgl2')) {
       message.textContent = '当前浏览器无法启动 WebGL 2。请开启硬件加速，或换用支持 WebGL 2 的浏览器。';
     } else {
-      import('./assets/tree.js?v=88d3300155').catch(() => {
+      import('./assets/tree.js?v=872869289f').catch(() => {
         message.textContent = '圣诞树加载失败，请刷新页面重试。';
       });
     }
