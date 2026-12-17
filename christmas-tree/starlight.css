@@ -1,0 +1,157 @@
+:root {
+  --champagne: #f5dfb6;
+  --ring-size: clamp(44px, 6.2vh, 56px);
+  --journey-bottom: max(env(safe-area-inset-bottom), clamp(18px, 4vh, 48px));
+}
+
+.photo-folder {
+  top: max(20px, env(safe-area-inset-top));
+  left: max(env(safe-area-inset-left), clamp(16px, 3vw, 40px));
+}
+
+.folder-actions button {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid #f5dfb642;
+  border-radius: 24px;
+  background: #090e2066;
+  color: #f5dfb6dc;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  transition: color .3s, border-color .3s, background .3s;
+}
+
+.folder-actions button:hover {
+  color: #fff2d8;
+  border-color: #f5dfb6aa;
+  background: #f5dfb615;
+}
+
+.tree-controls, .journey-burst {
+  position: absolute;
+  z-index: 10;
+  bottom: var(--journey-bottom);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: max-content;
+}
+
+.tree-controls, .photo-folder {
+  animation: arrive .85s ease-out both;
+}
+
+.tree-controls .demo-button {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  color: var(--champagne);
+  background: transparent;
+  font: 400 14px/20px 'Songti SC', 'Noto Serif SC', serif;
+  letter-spacing: .28em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px #030514, 0 0 16px #030514;
+}
+
+.demo-button:focus-visible, .folder-actions button:focus-visible {
+  outline: 1px solid var(--champagne);
+  outline-offset: 6px;
+}
+
+.journey-ring, .journey-burst {
+  width: var(--ring-size);
+  height: var(--ring-size);
+  border: 1px solid #f5dfb6b3;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+
+.journey-ring {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: radial-gradient(circle, #10162b99, #10162b40);
+  animation: breathe 4s ease-in-out infinite alternate;
+  transition: transform .4s, border-color .4s;
+}
+
+.journey-ring::before, .journey-ring::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  background:
+    radial-gradient(circle at 50% 5%, #fff5de 1px, #efbe7855 2px, transparent 4px),
+    radial-gradient(circle at 10% 76%, #fff0ce 1px, transparent 1.6px),
+    radial-gradient(circle at 97% 62%, #ffdba2 1px, transparent 1.5px);
+  animation: orbit 18s linear infinite;
+}
+
+.journey-ring::after {
+  inset: -12px;
+  opacity: .55;
+  animation: orbit 27s linear infinite reverse;
+}
+
+.journey-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.journey-label::before, .journey-label::after {
+  content: "";
+  width: clamp(26px, 6vw, 58px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f5dfb699);
+}
+
+.journey-label::after { transform: scaleX(-1); margin-left: -.28em; }
+.demo-button:is(:hover, :focus-visible) { color: #fff4db; }
+.demo-button:is(:hover, :focus-visible) .journey-ring {
+  transform: scale(1.08);
+  border-color: currentColor;
+}
+
+/* A decorative ring takes over at the button's last position as playback starts. */
+.journey-burst {
+  pointer-events: none;
+  bottom: calc(var(--journey-bottom) + 32px);
+  color: var(--champagne);
+  animation: ripple .85s ease-out forwards;
+}
+
+.journey-burst::before, .journey-burst::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.5px;
+  height: 1.5px;
+  border-radius: 50%;
+  box-shadow: 0 -25px, 13px -15px, 22px -10px, 27px 4px, 16px 12px,
+    9px 23px, -5px 21px, -19px 18px, -23px 6px, -18px -7px, -14px -22px;
+}
+
+.journey-burst::after { transform: rotate(43deg) scale(.76); color: #e4edff; }
+
+@keyframes arrive { from { opacity: 0; translate: 0 6px; } }
+@keyframes orbit { to { transform: rotate(1turn); } }
+@keyframes breathe {
+  from { box-shadow: 0 0 12px #efc08016, inset 0 0 9px #efc08012; }
+  to { box-shadow: 0 0 25px #efc08040, inset 0 0 14px #efc08028; }
+}
+@keyframes ripple {
+  35% { border-color: transparent; }
+  to { transform: translate(-50%, -40%) scale(2.8); opacity: 0; border-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-burst { display: none; }
+  .tree-controls, .photo-folder, .journey-ring, .journey-ring::before, .journey-ring::after {
+    animation: none;
+    transition: none;
+  }
+}

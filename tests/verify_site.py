@@ -258,7 +258,7 @@ def main() -> int:
     require(parser.has_tree_link, "Christmas tree link is missing")
     tree = ROOT / "christmas-tree"
     tree_page = (tree / "index.html").read_text(encoding="utf-8")
-    for asset in ("assets/tree.js", "assets/tree.css"):
+    for asset in ("assets/tree.js", "assets/tree.css", "starlight.css"):
         require(asset in tree_page and (tree / asset).is_file(), f"missing tree asset: {asset}")
     require(parser.has_main_content, "quantum main content landmark is missing")
     require(parser.has_portrait_content, "portrait main content landmark is missing")
